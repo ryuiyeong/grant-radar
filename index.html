@@ -337,6 +337,40 @@
     .price-card{padding:18px}
   }
 </style>
+<!-- GA4:START -->
+<!-- Google Analytics 4 — Iyeong Ryu | Money & Tax Channels (web stream: GitHub Pages) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1C61SWYGK1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-1C61SWYGK1');
+(function () {
+  function gaSend(name, params) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = params || {};
+      p.app = 'grant-radar';
+      window.gtag('event', name, p);
+    } catch (e) {}
+  }
+  try {
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('#saved-ics-btn, [data-action]') : null;
+      if (!el) return;
+      if (el.id === 'saved-ics-btn') { gaSend('ics_download', { source: 'saved_all' }); return; }
+      var act = el.getAttribute('data-action');
+      if (act === 'ics') {
+        var card = el.closest('[data-id]');
+        gaSend('ics_download', { source: 'single_grant', grant_id: card ? card.getAttribute('data-id') : '' });
+      } else if (act === 'save') {
+        gaSend('grant_save', { action: el.getAttribute('aria-pressed') === 'true' ? 'unsave' : 'save' });
+      }
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<!-- GA4:END -->
 </head>
 <body>
 
