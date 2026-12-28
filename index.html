@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지원금·마감 레이더 2027 — 정부지원사업·창업공고 마감 알림 대시보드</title>
+<meta name="description" content="기업마당·K-Startup·중소벤처기업부 공개 공고를 자동 수집해 마감 임박 지원사업을 한 화면에 보여주고, 관심 공고를 저장해 캘린더(.ics) 마감 알림으로 받을 수 있는 무료 대시보드.">
+<meta name="theme-color" content="#060d1a">
+<meta property="og:title" content="지원금·마감 레이더 2027">
+<meta property="og:description" content="기업마당·K-Startup·중소벤처기업부 공고를 매일 수집. 키워드·분야·D-Day 필터, 저장, 캘린더(.ics) 마감 알림까지.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23060d1a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#060d1a;
+    --bg-2:#0a1526;
+    --panel:#0c1a2e;
+    --panel-2:#10223a;
+    --line:rgba(148,180,214,.14);
+    --line-2:rgba(148,180,214,.24);
+    --line-em:rgba(52,211,153,.34);
+    --text:#e8f0fa;
+    --text-2:#b9c9db;
+    --muted:#8ea4bd;
+    --faint:#667b92;
+    --emerald:#10b981;
+    --emerald-2:#34d399;
+    --emerald-soft:rgba(16,185,129,.13);
+    --amber:#f59e0b;
+    --red:#f87171;
+    --sky:#38bdf8;
+    --violet:#a78bfa;
+    --radius:16px;
+    --font:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--text);
+    background:
+      radial-gradient(1100px 560px at 88% -8%, rgba(16,185,129,.17), transparent 62%),
+      radial-gradient(820px 480px at -6% 4%, rgba(56,189,248,.11), transparent 58%),
+      linear-gradient(180deg,#060d1a 0%,#07101f 52%,#060c18 100%);
+    background-attachment:fixed;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(148,180,214,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,180,214,.035) 1px, transparent 1px);
+    background-size:52px 52px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 70%, transparent);
+    z-index:0;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--emerald-2);outline-offset:2px;border-radius:6px}
+  .wrap{position:relative;z-index:1;width:min(1180px,calc(100% - 32px));margin:0 auto}
+
+  /* 상단 바 */
+  .topbar{padding:18px 0 6px}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16.5px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand small{display:block;font-weight:600;font-size:11px;color:var(--emerald-2);letter-spacing:.08em}
+  .topnav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .topnav a{padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:.15s}
+  .topnav a:hover{color:var(--text);border-color:var(--line-2)}
+  .topnav a.glow{color:#c7f9e6;border-color:var(--line-em);background:var(--emerald-soft)}
+
+  /* 히어로 */
+  .hero{padding:40px 0 10px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--emerald-2);text-transform:uppercase}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--emerald-2);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+  h1{margin:14px 0 12px;font-size:clamp(27px,4.5vw,46px);line-height:1.22;letter-spacing:-.03em;font-weight:800}
+  h1 em{font-style:normal;color:var(--emerald-2)}
+  .hero p.lead{margin:0;color:var(--text-2);font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.7;max-width:690px}
+  .status-pill{
+    display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 12px;
+    margin-top:20px;padding:9px 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(12,26,46,.72);
+    font-size:12.5px;color:var(--muted);
+  }
+  .status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-2);animation:pulse 2.2s ease-out infinite;flex:none}
+  .status-pill .dot.warn{background:var(--amber);animation:none}
+  .status-pill b{color:var(--text);font-weight:600}
+  .status-pill .sep{width:1px;height:11px;background:var(--line-2)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  @media (prefers-reduced-motion:reduce){.status-pill .dot{animation:none}}
+
+  /* 통계 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 18px}
+  .stat{
+    background:linear-gradient(180deg,rgba(16,34,58,.86),rgba(9,20,37,.86));
+    border:1px solid var(--line);border-radius:14px;padding:15px 16px 14px;
+  }
+  .stat .label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .stat .value{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat .value em{font-style:normal;font-size:14px;font-weight:600;color:var(--muted);margin-left:3px}
+  .stat .sub{font-size:12px;color:var(--faint);margin-top:2px}
+  .stat.accent{border-color:var(--line-em);background:linear-gradient(180deg,rgba(16,185,129,.15),rgba(9,20,37,.9))}
+  .stat.accent .value{color:var(--emerald-2)}
+  .stat.hot .value{color:#fca5a5}
+
+  /* 컨트롤 */
+  .controls{
+    position:sticky;top:10px;z-index:30;
+    margin:6px 0 20px;padding:13px 14px;
+    border-radius:16px;border:1px solid var(--line);
+    background:rgba(8,17,31,.9);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 14px 34px rgba(0,0,0,.38);
+  }
+  .controls .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .controls .row + .row{margin-top:10px}
+  .search{position:relative;flex:1 1 240px;min-width:0}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint);pointer-events:none}
+  .search input{
+    width:100%;height:42px;padding:0 12px 0 36px;border-radius:11px;
+    border:1px solid var(--line);background:rgba(12,26,46,.85);color:var(--text);
+    font-size:14px;font-family:inherit;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{border-color:var(--line-em);outline:none;box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+  select{
+    height:42px;padding:0 32px 0 12px;border-radius:11px;
+    border:1px solid var(--line);background-color:rgba(12,26,46,.85);color:var(--text);
+    font-size:13.5px;font-family:inherit;cursor:pointer;max-width:100%;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238ea4bd' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 11px center;
+  }
+  select:focus{border-color:var(--line-em);outline:none}
+  select option{background:#0c1a2e;color:var(--text)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;flex:1 1 auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    height:34px;padding:0 13px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font-size:13px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .chip:hover{color:var(--text);border-color:var(--line-2)}
+  .chip.active{color:#c8f9e6;border-color:var(--line-em);background:var(--emerald-soft)}
+  .chip .n{font-variant-numeric:tabular-nums;font-size:11.5px;opacity:.8}
+  .toggle{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+  .toggle input{accent-color:var(--emerald);width:15px;height:15px;margin:0}
+  .saved-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);
+    background:rgba(148,180,214,.08);color:var(--text);font-size:13px;font-weight:600;
+    cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--line-em);color:#d6fbee}
+  .btn.primary{background:linear-gradient(180deg,#12c38a,#0da475);border-color:transparent;color:#04231a;font-weight:800}
+  .btn.primary:hover{filter:brightness(1.07);color:#04231a}
+  .btn:disabled{opacity:.42;cursor:not-allowed;filter:none}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  /* 결과 */
+  .result-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 12px;font-size:13px;color:var(--muted)}
+  .result-bar b{color:var(--text);font-weight:700}
+  .result-bar .hint{font-size:12.5px;color:var(--faint)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(336px,1fr));gap:14px;align-items:stretch}
+  .card{
+    display:flex;flex-direction:column;gap:10px;
+    padding:15px 16px 13px;border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(16,34,58,.9),rgba(9,20,37,.92));
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+    min-width:0;
+  }
+  .card:hover{transform:translateY(-2px);border-color:rgba(52,211,153,.36);box-shadow:0 12px 28px rgba(0,0,0,.32)}
+  .card.d0{border-color:rgba(248,113,113,.55);box-shadow:0 0 0 1px rgba(248,113,113,.12) inset}
+  .card.d3{border-color:rgba(248,113,113,.34)}
+  .card.d7{border-color:rgba(245,158,11,.3)}
+  .card.closed{opacity:.66}
+  .card.saved{border-color:rgba(52,211,153,.55)}
+  .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{
+    display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:6px;
+    font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+    border:1px solid transparent;
+  }
+  .badge.src-bizinfo{background:rgba(56,189,248,.13);color:#7dd3fc}
+  .badge.src-kstartup{background:rgba(16,185,129,.15);color:#6ee7b7}
+  .badge.src-mss{background:rgba(167,139,250,.15);color:#c4b5fd}
+  .badge.src-other{background:rgba(148,180,214,.12);color:#b8cade}
+  .badge.cat{background:rgba(148,180,214,.09);color:#a9bdd4;font-weight:600}
+  .badge.dday{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .badge.d0{background:rgba(248,113,113,.2);color:#fecaca;border-color:rgba(248,113,113,.5)}
+  .badge.d3{background:rgba(248,113,113,.14);color:#fca5a5;border-color:rgba(248,113,113,.32)}
+  .badge.d7{background:rgba(245,158,11,.14);color:#fcd34d;border-color:rgba(245,158,11,.32)}
+  .badge.d14{background:rgba(16,185,129,.14);color:#6ee7b7;border-color:rgba(16,185,129,.28)}
+  .badge.far{background:rgba(148,180,214,.1);color:#b7c8da}
+  .badge.rolling{background:rgba(45,212,191,.13);color:#5eead4;border-color:rgba(45,212,191,.26)}
+  .badge.unknown{background:rgba(148,180,214,.08);color:#93a8be}
+  .badge.closed{background:rgba(148,180,214,.08);color:#7f93a8}
+
+  .card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;letter-spacing:-.015em}
+  .card h3 a{transition:.15s}
+  .card h3 a:hover{color:var(--emerald-2)}
+  .card{position:relative}
+  .card .meta{margin:0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+  .card .meta .region{color:#7dd3fc}
+  .card .summary{margin:0;font-size:13px;line-height:1.62;color:var(--text-2);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .card .tag{font-size:11.5px;color:#7f97b0;background:rgba(148,180,214,.07);padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .card .card-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .period{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .period svg{width:13px;height:13px;flex:none;color:var(--faint)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .act{
+    display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(148,180,214,.06);color:#cfe0f2;
+    font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .act:hover{border-color:var(--line-em);color:#dcfcef}
+  .act svg{width:14px;height:14px;flex:none}
+  .act.saved{background:var(--emerald-soft);border-color:var(--line-em);color:#a7f3d0}
+  .act:disabled{opacity:.4;cursor:not-allowed}
+  .act.link{background:transparent}
+
+  .empty{
+    display:none;text-align:center;padding:46px 20px;border-radius:var(--radius);
+    border:1px dashed var(--line-2);background:rgba(12,26,46,.45);
+  }
+  .empty.show{display:block}
+  .empty h4{margin:0 0 6px;font-size:16px}
+  .empty p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+
+  /* 섹션 공통 */
+  section.block{margin-top:46px}
+  .section-head{margin-bottom:16px}
+  .section-head h2{margin:0 0 6px;font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em;font-weight:800}
+  .section-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.65;max-width:700px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(12,26,46,.6)}
+  .step .num{font-family:var(--mono);font-size:11.5px;color:var(--emerald-2);letter-spacing:.08em;font-weight:700}
+  .step h3{margin:6px 0 5px;font-size:15.5px;letter-spacing:-.01em}
+  .step p{margin:0;font-size:13px;color:var(--muted);line-height:1.62}
+
+  /* 유료 구독 */
+  .pricing{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch;
+    padding:26px;border-radius:20px;border:1px solid var(--line);
+    background:
+      radial-gradient(600px 300px at 100% 0%, rgba(16,185,129,.14), transparent 65%),
+      linear-gradient(180deg,rgba(13,29,50,.92),rgba(7,16,30,.95));
+  }
+  .pricing h2{margin:0 0 10px;font-size:clamp(20px,2.5vw,26px);letter-spacing:-.02em;line-height:1.35}
+  .pricing p.desc{margin:0 0 14px;color:var(--text-2);font-size:14px;line-height:1.7}
+  .pricing ul.inc{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+  .pricing ul.inc li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--text-2);line-height:1.55}
+  .pricing ul.inc li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--emerald-2)}
+  .beta-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line-2);color:var(--text-2);background:rgba(148,180,214,.06)}
+  .pill.em{border-color:var(--line-em);color:#a7f3d0;background:var(--emerald-soft)}
+  .price-card{
+    display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:16px;
+    border:1px solid var(--line-em);
+    background:linear-gradient(180deg,rgba(16,185,129,.13),rgba(8,18,33,.92) 55%);
+  }
+  .price-card .plan{font-size:13px;font-weight:700;color:var(--emerald-2);letter-spacing:.04em}
+  .price-card .amount{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .price-card .amount strong{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .price-card .amount span{font-size:14px;color:var(--muted)}
+  .price-card .amount-sub{font-size:12.5px;color:var(--muted);margin-top:-4px}
+  .price-card .cta{display:grid;gap:8px;margin-top:4px}
+  .price-card .cta .btn{width:100%;height:44px;font-size:14px}
+  .price-card .fine{font-size:12px;color:var(--faint);line-height:1.6;margin:0}
+  .disclosures{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(6,13,26,.55);font-size:12.5px;color:var(--muted);line-height:1.75}
+  .disclosures b{color:var(--text-2);font-weight:600}
+
+  /* FAQ */
+  .faq{display:grid;gap:8px}
+  .faq details{border:1px solid var(--line);border-radius:12px;background:rgba(12,26,46,.55);padding:0 16px}
+  .faq summary{cursor:pointer;list-style:none;padding:14px 0;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);font-size:17px;color:var(--emerald-2);font-weight:400;flex:none}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.72}
+  .faq details p a{color:var(--emerald-2);text-decoration:underline;text-underline-offset:2px}
+
+  /* 푸터 */
+  footer.site{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 46px;color:var(--faint);font-size:12.5px;line-height:1.8}
+  footer.site .foot-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  footer.site .foot-brand{display:flex;align-items:center;gap:8px;color:var(--text-2);font-weight:700;font-size:13.5px}
+  footer.site .foot-brand svg{width:20px;height:20px}
+  footer.site a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    max-width:min(92vw,520px);padding:11px 18px;border-radius:999px;
+    background:#0d2a22;border:1px solid rgba(52,211,153,.5);color:#d1fae5;
+    font-size:13.5px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 반응형 */
+  @media (max-width:960px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .pricing{grid-template-columns:1fr;padding:20px}
+    .steps{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 24px)}
+    .hero{padding:26px 0 6px}
+    .topnav a:not(.glow){display:none}
+    .stats{gap:9px;margin:20px 0 14px}
+    .stat{padding:12px 13px}
+    .stat .value{font-size:25px}
+    .controls{position:static;padding:11px;border-radius:14px}
+    .controls .row{gap:8px}
+    .search{flex:1 1 100%}
+    .controls select{flex:1 1 calc(50% - 4px);min-width:0}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .saved-actions{margin-left:0;width:100%;justify-content:space-between}
+    .grid{grid-template-columns:1fr;gap:11px}
+    .card{padding:14px 14px 12px}
+    .pricing{padding:16px;border-radius:16px}
+    .price-card{padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="지원금·마감 레이더 2027 홈">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0b1a2e" stroke="rgba(52,211,153,.55)" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="#10b981" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#34d399"/><path d="M32 32 L49 17" stroke="#34d399" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>지원금·마감 레이더<small>GRANT RADAR 2027</small></span>
+    </a>
+    <nav class="topnav" aria-label="바로가기">
+      <a href="#list-section">공고 목록</a>
+      <a href="#guide">사용법</a>
+      <a href="#pricing" class="glow">키워드 알림 베타</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><i></i>Live Grant Tracker</span>
+    <h1>마감 놓치기 아까운 지원사업,<br><em>한 화면</em>에서 확인하세요.</h1>
+    <p class="lead">기업마당·K-Startup·중소벤처기업부에 올라온 공개 공고를 실제로 수집해 보여줍니다. 키워드와 분야, 마감 D-Day로 골라 보고, 관심 공고는 저장해서 캘린더(.ics) 마감 알림으로 받을 수 있습니다.</p>
+    <div class="status-pill" id="status-pill" role="status">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text"><b>데이터 불러오는 중…</b></span>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="요약 통계">
+    <div class="stat accent">
+      <div class="label">모집 중 공고</div>
+      <div class="value"><span id="stat-active">–</span><em>건</em></div>
+      <div class="sub" id="stat-active-sub">공개 소스에서 수집</div>
+    </div>
+    <div class="stat">
+      <div class="label">7일 내 마감</div>
+      <div class="value"><span id="stat-week">–</span><em>건</em></div>
+      <div class="sub">이번 주 안에 닫히는 공고</div>
+    </div>
+    <div class="stat hot">
+      <div class="label">오늘·내일 마감</div>
+      <div class="value"><span id="stat-urgent">–</span><em>건</em></div>
+      <div class="sub">D-Day · D-1</div>
+    </div>
+    <div class="stat">
+      <div class="label">내가 저장한 공고</div>
+      <div class="value"><span id="stat-saved">0</span><em>건</em></div>
+      <div class="sub">이 브라우저에 저장(localStorage)</div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="공고 필터">
+    <div class="row">
+      <label class="search">
+        <span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">공고 검색</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="공고명·기관·키워드 검색 (예: 소상공인, 창업, 경기)">
+      </label>
+      <select id="field-filter" aria-label="분야 필터"><option value="all">전체 분야</option></select>
+      <select id="source-filter" aria-label="출처 필터"><option value="all">전체 출처</option></select>
+      <select id="sort-select" aria-label="정렬">
+        <option value="deadline">마감 임박순</option>
+        <option value="recent">최신 등록순</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="chips" id="window-chips" role="group" aria-label="마감 기간 필터">
+        <button type="button" class="chip active" data-window="all">전체 <span class="n" id="cnt-all"></span></button>
+        <button type="button" class="chip" data-window="7">7일 내 <span class="n" id="cnt-7"></span></button>
+        <button type="button" class="chip" data-window="14">14일 내 <span class="n" id="cnt-14"></span></button>
+        <button type="button" class="chip" data-window="30">30일 내 <span class="n" id="cnt-30"></span></button>
+        <button type="button" class="chip" data-window="nodate">상시·기간확인 <span class="n" id="cnt-nodate"></span></button>
+        <button type="button" class="chip" data-window="saved">저장함 <span class="n" id="cnt-saved">0</span></button>
+      </div>
+      <div class="saved-actions">
+        <label class="toggle"><input type="checkbox" id="include-expired"> 마감된 공고 포함</label>
+        <button type="button" class="btn" id="saved-ics-btn" disabled title="저장한 공고 중 마감일이 있는 공고를 하나의 캘린더 파일로 받습니다">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+          저장한 공고 전체 .ics
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="list-section" aria-label="공고 목록">
+    <div class="result-bar">
+      <span id="result-count" aria-live="polite">공고를 불러오는 중…</span>
+      <span class="hint">마감일은 각 기관 공고 원문 기준입니다 · 신청 전 원문 확인</span>
+    </div>
+    <div id="grant-list" class="grid"></div>
+    <div id="empty-state" class="empty">
+      <h4>조건에 맞는 공고가 없습니다</h4>
+      <p>검색어를 줄이거나 필터를 초기화해 다시 찾아보세요.</p>
+      <button type="button" class="btn" id="empty-reset">필터 초기화</button>
+    </div>
+  </section>
+
+  <section class="block" id="guide">
+    <div class="section-head">
+      <h2>이렇게 쓰세요</h2>
+      <p>회원가입 없이 바로 쓸 수 있습니다. 브라우저를 닫아도 저장한 공고는 남아 있고, 캘린더 파일은 아이폰·구글 캘린더에 그대로 가져올 수 있습니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">STEP 01</div>
+        <h3>매일 자동으로 모은 공고</h3>
+        <p>기업마당 · K-Startup · 중소벤처기업부 공개 페이지에서 수집 스크립트가 공고명·기관·신청기간·원문 링크를 가져옵니다. 페이지 상단의 수집 시각이 마지막 갱신 시점입니다.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 02</div>
+        <h3>키워드 · 분야 · D-Day로 추리기</h3>
+        <p>"소상공인", "경기", "창업"처럼 검색하고 분야와 마감 기간(7일·14일·30일 내)을 고르면 지금 움직여야 할 공고만 남습니다. 관심 공고는 ☆ 저장으로 모아 둡니다.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 03</div>
+        <h3>캘린더 마감 알림 받기</h3>
+        <p>공고의 "캘린더 .ics" 버튼을 누르면 마감일 일정이 담긴 파일이 받아집니다. 일정에는 D-3·전날 오전 9시·당일 오전 9시 알림이 들어 있어 캘린더 앱이 알아서 알려 줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" aria-labelledby="pricing-title">
+    <div class="pricing">
+      <div>
+        <div class="beta-row">
+          <span class="pill em">베타 모집 · 선착순 30명</span>
+          <span class="pill">월 9,900원 (VAT 포함)</span>
+          <span class="pill">언제든 해지</span>
+        </div>
+        <h2 id="pricing-title">매일 찾아보지 않아도,<br>내 키워드에 맞는 공고만 알림으로.</h2>
+        <p class="desc">이 페이지의 필터·저장·캘린더 파일은 계속 무료입니다. 유료 알림은 "매일 검색할 시간이 없는 분"을 위한 <b>키워드 맞춤 알림</b>입니다. 신규 공고가 올라오거나 마감이 가까워지면 키워드에 맞는 것만 골라 알려 드립니다.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>내 키워드 최대 5개(예: 소상공인, 경기도, 청년창업)로 맞춤 매칭</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>평일 오전 9시, 신규 공고·마감 임박 공고 요약을 메일(또는 카톡)로 1통</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>관심 공고 마감 D-7 · D-3 · D-1 리마인더</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>가입 전 샘플 알림 1회 무료 발송 — 마음에 들 때만 결제</span></li>
+        </ul>
+        <p class="desc" style="margin-bottom:0">베타 기간에는 받은 알림의 품질을 매주 점검해 키워드 규칙을 다듬습니다. 해지는 메일 한 줄이면 다음 발송부터 중단됩니다.</p>
+      </div>
+      <div class="price-card">
+        <span class="plan">KEYWORD ALERT · 월 구독</span>
+        <div class="amount"><strong>9,900</strong><span>원 / 월 (VAT 포함)</span></div>
+        <div class="amount-sub">베타 선착순 30명 · 정식 출시 전 가격 인상 없음</div>
+        <div class="cta">
+          <a class="btn primary" id="cta-kmong" href="https://kmong.com/@%EB%8F%84%EC%9B%80%EC%A3%BC%EB%8A%94%EB%A0%88%EB%93%9C9590" target="_blank" rel="noopener noreferrer">크몽으로 문의하기</a>
+          <a class="btn" id="cta-mail" href="mailto:spbm921@gmail.com?subject=%EC%A7%80%EC%9B%90%EA%B8%88%C2%B7%EB%A7%88%EA%B0%90%20%EB%A0%88%EC%9D%B4%EB%8D%94%20%ED%82%A4%EC%9B%8C%EB%93%9C%20%EC%95%8C%EB%A6%BC%20%EB%B2%A0%ED%83%80%20%EC%8B%A0%EC%B2%AD">메일로 문의하기</a>
+        </div>
+        <p class="fine">문의 시 알려 주실 것: 받고 싶은 키워드 2~5개, 지역(선택), 받을 주소(메일 또는 카톡 ID). 메일 문의: spbm921@gmail.com · 결제·환불은 크몽 플랫폼 정책을 따르며, 베타 기간에는 첫 알림 확인 후 결제로 진행합니다.</p>
+      </div>
+    </div>
+    <div class="disclosures">
+      <b>꼭 확인하세요.</b> 본 서비스는 기업마당·K-Startup·중소벤처기업부 등이 공개한 공고 정보를 정리해 알려 주는 정보 제공 도구이며, 정부·기관의 공식 서비스가 아닙니다. 지원금 지급·사업 선정·수익을 보장하지 않고, 수집은 하루 1회 자동으로 이뤄지므로 기관 사정에 따라 지연·누락·변경될 수 있습니다. 신청 자격과 마감 시각은 반드시 원문 공고를 확인하세요. 보낸 메일 주소와 키워드는 알림 발송 목적으로만 쓰고 해지 시 삭제합니다.
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="section-head">
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>무료로 쓸 수 있나요?</summary>
+        <p>네. 이 페이지의 검색·분야/마감 필터·관심 공고 저장·캘린더(.ics) 파일 다운로드는 회원가입 없이 무료입니다. 유료는 매일 키워드에 맞는 공고를 골라 메일로 보내 드리는 "키워드 맞춤 알림"뿐입니다.</p>
+      </details>
+      <details>
+        <summary>어떤 공고를 모으고, 얼마나 자주 갱신되나요?</summary>
+        <p>기업마당(중앙부처·지자체·유관기관 지원사업 공고), K-Startup(모집 중 창업지원 사업공고), 중소벤처기업부(사업공고 게시판)의 공개 페이지에서 수집합니다. 페이지 상단의 "최근 수집" 시각이 마지막 갱신 시점이며, 수집 스크립트를 주기적으로 실행해 데이터를 새로 받습니다.</p>
+      </details>
+      <details>
+        <summary>.ics 파일은 어떻게 사용하나요?</summary>
+        <p>받은 <b>.ics</b> 파일을 아이폰은 파일 앱에서 탭, 안드로이드는 캘린더 앱에서 "가져오기", 구글 캘린더는 설정의 "가져오기"에서 선택하면 마감일 일정이 추가됩니다. 일정에는 3일 전·전날 오전 9시·당일 오전 9시 알림이 포함되어 있습니다. 마감일이 표시되지 않은 "상시·기간확인" 공고는 캘린더에 담기지 않습니다.</p>
+      </details>
+      <details>
+        <summary>저장한 공고는 어디에 보관되나요?</summary>
+        <p>이 브라우저의 localStorage에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 방문 기록·사이트 데이터를 지우면 함께 사라집니다. 저장한 공고는 "저장함" 필터에서 다시 보고, 한 번에 하나의 .ics 파일로 받을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>유료 알림은 어떻게 신청하나요?</summary>
+        <p>위 "크몽으로 문의하기" 또는 "메일로 문의하기"로 받고 싶은 키워드와 받을 주소를 보내 주세요. 베타 선착순 30명에게 먼저 샘플 알림 1회를 보내 드리고, 괜찮으면 월 9,900원으로 결제·시작합니다. 베타 기간에는 언제든 해지할 수 있으며, 해지 시 다음 발송부터 중단되고 보관 중인 메일 주소·키워드는 삭제합니다.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0b1a2e" stroke="rgba(52,211,153,.55)" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="#10b981" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#34d399"/><path d="M32 32 L49 17" stroke="#34d399" stroke-width="3" stroke-linecap="round"/></svg>
+        지원금·마감 레이더 2027
+      </span>
+      <span id="foot-updated">마지막 수집: 확인 중</span>
+    </div>
+    <div>공공 공고를 각 기관 공개 페이지에서 수집한 정보 제공 대시보드입니다. 정부·기관의 공식 서비스가 아니며, 신청·지원 결정은 원문 공고를 기준으로 하세요.</div>
+    <div id="foot-sources">출처: 기업마당 · K-Startup · 중소벤처기업부</div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./data/live-grants.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "grantRadar.saved.v1";
+  var MAX_SAVED = 200;
+  var SOURCE_DEFAULT_NAMES = { bizinfo: "기업마당", kstartup: "K-Startup", mss: "중소벤처기업부" };
+  var SOURCE_ORDER = ["bizinfo", "kstartup", "mss"];
+
+  var state = {
+    data: null,
+    items: [],
+    saved: {},
+    today: "2026-01-01",
+    bound: false,
+    filters: {
+      q: "",
+      field: "all",
+      source: "all",
+      window: "all",
+      includeExpired: false,
+      sort: "deadline"
+    }
+  };
+
+  /* ----------------------------- 순수 코어 함수 ----------------------------- */
+
+  function todayKST() {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function parseISO(s) {
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  function isoToUTC(iso) {
+    var p = parseISO(iso);
+    if (!p) return NaN;
+    return Date.UTC(p.y, p.m - 1, p.d);
+  }
+
+  function daysLeft(deadline, today) {
+    if (!parseISO(deadline) || !parseISO(today)) return null;
+    return Math.round((isoToUTC(deadline) - isoToUTC(today)) / 86400000);
+  }
+
+  function addDaysISO(iso, n) {
+    var p = parseISO(iso);
+    if (!p) return iso;
+    var d = new Date(Date.UTC(p.y, p.m - 1, p.d) + n * 86400000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function ddayInfo(item, today) {
+    var dl = item && item.deadline;
+    if (dl && parseISO(dl)) {
+      var d = daysLeft(dl, today);
+      if (d < 0) return { cls: "closed", text: "마감", days: d };
+      if (d === 0) return { cls: "d0", text: "오늘 마감", days: d };
+      if (d <= 3) return { cls: "d3", text: "D-" + d, days: d };
+      if (d <= 7) return { cls: "d7", text: "D-" + d, days: d };
+      if (d <= 14) return { cls: "d14", text: "D-" + d, days: d };
+      return { cls: "far", text: "D-" + d, days: d };
+    }
+    if (item && item.status === "rolling") return { cls: "rolling", text: "상시·소진시", days: null };
+    return { cls: "unknown", text: "기간 확인", days: null };
+  }
+
+  function deadlineRank(item, today) {
+    var dl = item && item.deadline;
+    if (dl && parseISO(dl)) {
+      var d = daysLeft(dl, today);
+      return { g: d >= 0 ? 0 : 3, k: dl };
+    }
+    if (item && item.status === "rolling") return { g: 1, k: "9999-12-31" };
+    return { g: 2, k: "9999-12-31" };
+  }
+
+  function compareDeadline(a, b, today) {
+    var ra = deadlineRank(a, today), rb = deadlineRank(b, today);
+    if (ra.g !== rb.g) return ra.g - rb.g;
+    if (ra.k !== rb.k) return ra.k < rb.k ? -1 : 1;
+    return String(a.title || "").localeCompare(String(b.title || ""), "ko");
+  }
+
+  function filterItems(items, f, today) {
+    f = f || {};
+    var qTokens = String(f.q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var window = f.window || "all";
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var dl = it.deadline && parseISO(it.deadline) ? it.deadline : null;
+      var d = dl ? daysLeft(dl, today) : null;
+      var expired = d !== null && d < 0;
+
+      if (window !== "saved") {
+        if (expired) {
+          if (!f.includeExpired || window !== "all") continue;
+        } else {
+          if (window === "7" && !(d !== null && d >= 0 && d <= 7)) continue;
+          if (window === "14" && !(d !== null && d >= 0 && d <= 14)) continue;
+          if (window === "30" && !(d !== null && d >= 0 && d <= 30)) continue;
+          if (window === "nodate" && dl !== null) continue;
+        }
+      }
+      if (f.field && f.field !== "all" && it.category !== f.field) continue;
+      if (f.source && f.source !== "all" && it.source !== f.source) continue;
+      if (qTokens.length) {
+        var hay = [
+          it.title, it.summary, it.ministry, it.agency, it.region,
+          it.category, it.period_text, it.doc_no, it.source_name,
+          Array.isArray(it.tags) ? it.tags.join(" ") : ""
+        ].join(" ").toLowerCase();
+        var ok = true;
+        for (var t = 0; t < qTokens.length; t++) {
+          if (hay.indexOf(qTokens[t]) === -1) { ok = false; break; }
+        }
+        if (!ok) continue;
+      }
+      out.push(it);
+    }
+    return sortItems(out, f.sort || "deadline", today);
+  }
+
+  function sortItems(items, sort, today) {
+    var arr = items.slice();
+    if (sort === "recent") {
+      arr.sort(function (a, b) {
+        var ra = a.registered_date || "", rb = b.registered_date || "";
+        if (ra !== rb) return ra < rb ? 1 : -1;
+        return compareDeadline(a, b, today);
+      });
+    } else {
+      arr.sort(function (a, b) { return compareDeadline(a, b, today); });
+    }
+    return arr;
+  }
+
+  function escapeHtml(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(String(u || "")) ? String(u) : "#";
+  }
+
+  /* ------------------------------- ICS 생성 ------------------------------- */
+
+  function icsEscape(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+
+  function utf8CharLen(ch) {
+    var c = ch.codePointAt(0);
+    if (c < 0x80) return 1;
+    if (c < 0x800) return 2;
+    if (c < 0x10000) return 3;
+    return 4;
+  }
+
+  // RFC 5545: 75 옥텟 넘는 줄은 CRLF + 공백으로 접기(연속 줄은 공백 포함 75옥텟)
+  function icsFold(line) {
+    line = String(line);
+    var out = [];
+    var cur = "";
+    var bytes = 0;
+    var limit = 75;
+    var chars = Array.from ? Array.from(line) : line.split("");
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      var b = utf8CharLen(ch);
+      if (bytes + b > limit) {
+        out.push(cur);
+        cur = " " + ch;
+        bytes = 1 + b;
+      } else {
+        cur += ch;
+        bytes += b;
+      }
+    }
+    out.push(cur);
+    return out.join("\r\n");
+  }
+
+  function toICSUTC(date) {
+    return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  }
+
+  function sanitizeUid(id) {
+    return String(id || "item").replace(/[^A-Za-z0-9_.-]/g, "_");
+  }
+
+  function buildICS(items, opts) {
+    opts = opts || {};
+    var now = opts.now instanceof Date ? opts.now : new Date();
+    var dtstamp = toICSUTC(now);
+    var calName = opts.calName || "지원금·마감 레이더";
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Grant Radar 2027//Deadline Calendar//KO",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "X-WR-CALNAME:" + icsEscape(calName),
+      "X-WR-CALDESC:" + icsEscape("지원사업 공고 마감일 알림 (D-3 · 전날 09:00 · 당일 09:00)"),
+      "X-WR-TIMEZONE:Asia/Seoul"
+    ];
+    var count = 0;
+    for (var i = 0; i < (items || []).length; i++) {
+      var it = items[i] || {};
+      if (!it.deadline || !parseISO(it.deadline)) continue;
+      var ymd = it.deadline.replace(/-/g, "");
+      var nextYmd = addDaysISO(it.deadline, 1).replace(/-/g, "");
+      var descParts = [];
+      if (it.period_text) descParts.push("신청기간: " + it.period_text);
+      if (it.source_name) descParts.push("출처: " + it.source_name);
+      if (it.ministry) descParts.push("소관: " + it.ministry);
+      if (it.agency && it.agency !== it.ministry) descParts.push("수행기관: " + it.agency);
+      if (it.url) descParts.push("원문: " + it.url);
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:grant-radar-" + sanitizeUid(it.id) + "@grant-radar-2027");
+      lines.push("DTSTAMP:" + dtstamp);
+      lines.push("DTSTART;VALUE=DATE:" + ymd);
+      lines.push("DTEND;VALUE=DATE:" + nextYmd);
+      lines.push("SUMMARY:" + icsEscape("[마감] " + (it.title || "지원사업 공고")));
+      lines.push("DESCRIPTION:" + icsEscape(descParts.join("\n")));
+      if (it.url) lines.push("URL:" + String(it.url).replace(/[\r\n]/g, ""));
+      lines.push("CATEGORIES:" + icsEscape(it.category || "지원사업"));
+      lines.push("TRANSP:TRANSPARENT");
+      // 마감 3일 전 오전 9시 (DTSTART 자정 기준 -63시간)
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape("마감 D-3: " + (it.title || "")), "TRIGGER:-P2DT15H", "END:VALARM");
+      // 전날 오전 9시 (-15시간)
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape("내일 마감: " + (it.title || "")), "TRIGGER:-PT15H", "END:VALARM");
+      // 당일 오전 9시 (+9시간)
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape("오늘 마감: " + (it.title || "")), "TRIGGER:PT9H", "END:VALARM");
+      lines.push("END:VEVENT");
+      count++;
+    }
+    lines.push("END:VCALENDAR");
+    var body = lines.map(icsFold).join("\r\n") + "\r\n";
+    return { ics: body, count: count };
+  }
+
+  /* ------------------------------ 상태 · 렌더 ------------------------------ */
+
+  function savedList() {
+    var out = [];
+    var ids = Object.keys(state.saved);
+    for (var i = 0; i < ids.length; i++) {
+      var snap = state.saved[ids[i]];
+      var live = null;
+      for (var j = 0; j < state.items.length; j++) {
+        if (state.items[j].id === ids[i]) { live = state.items[j]; break; }
+      }
+      out.push(live ? live : snap);
+    }
+    return out;
+  }
+
+  function currentView() {
+    var f = state.filters;
+    if (f.window === "saved") {
+      var savedF = {
+        q: f.q, field: f.field, source: f.source, window: "saved",
+        includeExpired: true, sort: f.sort
+      };
+      return filterItems(savedList(), savedF, state.today);
+    }
+    return filterItems(state.items, f, state.today);
+  }
+
+  function counts() {
+    var today = state.today;
+    var c = { all: 0, d7: 0, d14: 0, d30: 0, nodate: 0, active: 0, urgent: 0, saved: Object.keys(state.saved).length };
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      var dl = it.deadline && parseISO(it.deadline) ? it.deadline : null;
+      if (dl) {
+        var d = daysLeft(dl, today);
+        if (d < 0) continue;
+        c.all++; c.active++;
+        if (d <= 7) c.d7++;
+        if (d <= 14) c.d14++;
+        if (d <= 30) c.d30++;
+        if (d <= 1) c.urgent++;
+      } else {
+        c.all++; c.active++; c.nodate++;
+      }
+    }
+    return c;
+  }
+
+  function tagHtml(tags) {
+    if (!Array.isArray(tags) || !tags.length) return "";
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < tags.length && out.length < 4; i++) {
+      var t = String(tags[i] || "").trim();
+      if (!t) continue;
+      if (t.charAt(0) !== "#") t = "#" + t;
+      if (seen[t]) continue;
+      seen[t] = true;
+      out.push('<span class="tag">' + escapeHtml(t) + '</span>');
+    }
+    return out.length ? '<div class="tags">' + out.join("") + '</div>' : "";
+  }
+
+  function cardHtml(it) {
+    var dd = ddayInfo(it, state.today);
+    var isSaved = !!state.saved[it.id];
+    var srcCls = ["bizinfo", "kstartup", "mss"].indexOf(it.source) >= 0 ? "src-" + it.source : "src-other";
+    var sourceName = it.source_name || SOURCE_DEFAULT_NAMES[it.source] || "공고";
+    var url = safeUrl(it.url);
+    var orgParts = [];
+    if (it.ministry) orgParts.push(it.ministry);
+    if (it.agency && it.agency !== it.ministry) orgParts.push(it.agency);
+    var meta = "";
+    if (it.region) meta += '<span class="region">' + escapeHtml(it.region) + '</span>';
+    if (orgParts.length) meta += '<span>' + escapeHtml(orgParts.join(" · ")) + '</span>';
+    var hasDeadline = !!(it.deadline && parseISO(it.deadline));
+    var icsTitle = hasDeadline ? "마감일을 캘린더(.ics) 파일로 저장" : "마감일이 표기되지 않은 공고입니다. 원문에서 확인하세요";
+    var periodText = it.period_text || (hasDeadline ? ("마감 " + it.deadline) : "기간 미표기");
+    var cls = "card " + dd.cls + (isSaved ? " saved" : "");
+    return '' +
+      '<article class="' + cls + '" data-id="' + escapeHtml(it.id) + '">' +
+        '<div class="card-top">' +
+          '<span class="badge ' + srcCls + '">' + escapeHtml(sourceName) + '</span>' +
+          (it.category ? '<span class="badge cat">' + escapeHtml(it.category) + '</span>' : '') +
+          '<span class="badge dday ' + dd.cls + '">' + escapeHtml(dd.text) + '</span>' +
+        '</div>' +
+        '<h3><a class="title-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(it.title || "(제목 없음)") + '</a></h3>' +
+        (meta ? '<p class="meta">' + meta + '</p>' : '') +
+        (it.summary ? '<p class="summary">' + escapeHtml(it.summary) + '</p>' : '') +
+        tagHtml(it.tags) +
+        '<div class="card-foot">' +
+          '<span class="period"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>' + escapeHtml(periodText) + '</span>' +
+          '<div class="actions">' +
+            '<button type="button" class="act' + (isSaved ? ' saved' : '') + '" data-action="save" aria-pressed="' + (isSaved ? "true" : "false") + '">' +
+              '<svg viewBox="0 0 24 24" fill="' + (isSaved ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>' +
+              (isSaved ? "저장됨" : "저장") +
+            '</button>' +
+            '<button type="button" class="act" data-action="ics"' + (hasDeadline ? "" : " disabled") + ' title="' + escapeHtml(icsTitle) + '" aria-label="' + escapeHtml(icsTitle) + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M12 14v4M10 16h4"/></svg>' +
+              '캘린더 .ics' +
+            '</button>' +
+            '<a class="act link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">공고문 원문 ↗</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function formatKST(iso) {
+    if (!iso) return "–";
+    var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(iso));
+    if (m) return m[1] + " " + m[2] + " KST";
+    return String(iso);
+  }
+
+  function renderStatus() {
+    var data = state.data || {};
+    var sources = data.sources || [];
+    var okCount = 0, cachedCount = 0, errCount = 0;
+    for (var i = 0; i < sources.length; i++) {
+      if (sources[i].status === "ok") okCount++;
+      else if (sources[i].status === "cached") cachedCount++;
+      else errCount++;
+    }
+    var dot = document.getElementById("status-dot");
+    var txt = document.getElementById("status-text");
+    if (dot) dot.className = "dot" + (cachedCount || errCount ? " warn" : "");
+    if (txt) {
+      var label = cachedCount || errCount ? "일부 소스 직전 데이터" : "수집 정상";
+      txt.innerHTML = "<b>" + escapeHtml(label) + "</b>" +
+        '<span class="sep"></span>공개 소스 ' + (okCount + cachedCount) + '곳' +
+        '<span class="sep"></span>최근 수집 <b>' + escapeHtml(formatKST(data.generated_at)) + '</b>' +
+        '<span class="sep"></span>공고 <b>' + state.items.length + '건</b>';
+    }
+    var footUpd = document.getElementById("foot-updated");
+    if (footUpd) footUpd.textContent = "마지막 수집: " + formatKST(data.generated_at);
+    var footSrc = document.getElementById("foot-sources");
+    if (footSrc && sources.length) {
+      footSrc.textContent = "출처: " + sources.map(function (s) { return s.name; }).join(" · ") + " (각 기관 공개 페이지)";
+    }
+  }
+
+  function renderStats() {
+    var c = counts();
+    setText("stat-active", String(c.active));
+    setText("stat-week", String(c.d7));
+    setText("stat-urgent", String(c.urgent));
+    setText("stat-saved", String(c.saved));
+    setText("stat-active-sub", "수집 " + state.items.length + "건 · 소스 " + ((state.data && state.data.sources) || []).length + "곳");
+    setText("cnt-all", String(c.all));
+    setText("cnt-7", String(c.d7));
+    setText("cnt-14", String(c.d14));
+    setText("cnt-30", String(c.d30));
+    setText("cnt-nodate", String(c.nodate));
+    setText("cnt-saved", String(c.saved));
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function renderControls() {
+    var chips = document.querySelectorAll ? document.querySelectorAll("#window-chips .chip") : [];
+    for (var i = 0; i < chips.length; i++) {
+      var w = chips[i].getAttribute("data-window");
+      chips[i].className = "chip" + (w === state.filters.window ? " active" : "");
+    }
+    var inc = document.getElementById("include-expired");
+    if (inc) inc.checked = !!state.filters.includeExpired;
+    var savedBtn = document.getElementById("saved-ics-btn");
+    if (savedBtn) {
+      var n = savedList().filter(function (it) { return !!(it.deadline && parseISO(it.deadline)); }).length;
+      savedBtn.disabled = n === 0;
+      savedBtn.setAttribute("title", n ? ("저장한 공고 " + n + "건을 하나의 캘린더 파일(.ics)로 받습니다") : "저장한 공고 중 마감일이 있는 공고가 없습니다");
+    }
+  }
+
+  function renderList() {
+    var view = currentView();
+    var listEl = document.getElementById("grant-list");
+    var emptyEl = document.getElementById("empty-state");
+    var rc = document.getElementById("result-count");
+    if (rc) {
+      var scope = state.filters.window === "saved" ? "저장한 공고 " + savedList().length + "건" : "모집 중 " + counts().all + "건";
+      rc.innerHTML = scope + " 중 조건에 맞는 <b>" + view.length + "</b>건";
+    }
+    if (!view.length) {
+      if (listEl) listEl.innerHTML = "";
+      if (emptyEl) emptyEl.className = "empty show";
+      return;
+    }
+    if (emptyEl) emptyEl.className = "empty";
+    if (listEl) listEl.innerHTML = view.map(cardHtml).join("");
+  }
+
+  function renderAll() {
+    renderStatus();
+    renderStats();
+    renderControls();
+    renderList();
+  }
+
+  /* ------------------------------ 저장 · 동작 ------------------------------ */
+
+  function loadSaved() {
+    state.saved = {};
+    var raw = null;
+    try {
+      if (typeof localStorage !== "undefined") raw = localStorage.getItem(STORAGE_KEY);
+    } catch (e) { raw = null; }
+    if (!raw) return;
+    try {
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        for (var i = 0; i < arr.length; i++) {
+          var it = arr[i];
+          if (it && it.id) state.saved[it.id] = it;
+        }
+      }
+    } catch (e) { state.saved = {}; }
+  }
+
+  function persistSaved() {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.keys(state.saved).map(function (k) { return state.saved[k]; })));
+      }
+    } catch (e) { /* 저장 공간 부족·시크릿 모드는 무시 */ }
+  }
+
+  function findItemById(id) {
+    var all = state.items.concat(savedList());
+    for (var i = 0; i < all.length; i++) {
+      if (all[i] && all[i].id === id) return all[i];
+    }
+    return null;
+  }
+
+  function toggleSave(item) {
+    if (!item) return;
+    var nowSaved = !state.saved[item.id];
+    if (nowSaved) {
+      if (Object.keys(state.saved).length >= MAX_SAVED) {
+        toast("저장은 최대 " + MAX_SAVED + "건까지 할 수 있습니다");
+        return;
+      }
+      var snap = {};
+      for (var k in item) { if (Object.prototype.hasOwnProperty.call(item, k)) snap[k] = item[k]; }
+      snap.savedAt = new Date().toISOString();
+      state.saved[item.id] = snap;
+    } else {
+      delete state.saved[item.id];
+    }
+    persistSaved();
+    renderAll();
+    toast(nowSaved ? "관심 공고로 저장했습니다. '저장함'에서 모아 볼 수 있습니다" : "저장을 해제했습니다");
+  }
+
+  function downloadFile(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { document.body.removeChild(a); } catch (e) {}
+      URL.revokeObjectURL(url);
+    }, 600);
+  }
+
+  function downloadICS(items, filename) {
+    var withDate = items.filter(function (it) { return !!(it.deadline && parseISO(it.deadline)); });
+    if (!withDate.length) { toast("마감일이 있는 공고가 없어 캘린더에 담을 수 없습니다"); return 0; }
+    var res = buildICS(withDate, { calName: "지원금·마감 레이더 — " + (filename || "마감일") });
+    if (typeof Blob !== "undefined" && typeof document !== "undefined" && document.createElement) {
+      downloadFile(filename, res.ics);
+    }
+    toast(withDate.length + "건의 마감 일정을 .ics 파일로 저장했습니다");
+    return res.count;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "toast show";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = "toast"; }, 2800);
+  }
+
+  function resetFilters() {
+    state.filters.q = "";
+    state.filters.field = "all";
+    state.filters.source = "all";
+    state.filters.window = "all";
+    state.filters.includeExpired = false;
+    state.filters.sort = "deadline";
+    var q = document.getElementById("q"); if (q) q.value = "";
+    var ff = document.getElementById("field-filter"); if (ff) ff.value = "all";
+    var sf = document.getElementById("source-filter"); if (sf) sf.value = "all";
+    var so = document.getElementById("sort-select"); if (so) so.value = "deadline";
+    renderAll();
+  }
+
+  function buildFilterOptions(data) {
+    var fieldSel = document.getElementById("field-filter");
+    var srcSel = document.getElementById("source-filter");
+    var countsByField = {};
+    for (var i = 0; i < data.items.length; i++) {
+      var c = data.items[i].category || "기타";
+      countsByField[c] = (countsByField[c] || 0) + 1;
+    }
+    var fields = Object.keys(countsByField).sort(function (a, b) { return countsByField[b] - countsByField[a] || a.localeCompare(b, "ko"); });
+    if (fieldSel) {
+      var opts = ['<option value="all">전체 분야 (' + data.items.length + ')</option>'];
+      for (var j = 0; j < fields.length; j++) {
+        opts.push('<option value="' + escapeHtml(fields[j]) + '">' + escapeHtml(fields[j]) + ' (' + countsByField[fields[j]] + ')</option>');
+      }
+      fieldSel.innerHTML = opts.join("");
+      fieldSel.value = "all";
+    }
+    if (srcSel) {
+      var srcCounts = data.counts_by_source || {};
+      var srcs = (data.sources || []).slice();
+      srcs.sort(function (a, b) {
+        return SOURCE_ORDER.indexOf(a.id) - SOURCE_ORDER.indexOf(b.id);
+      });
+      var sOpts = ['<option value="all">전체 출처</option>'];
+      for (var k = 0; k < srcs.length; k++) {
+        var s = srcs[k];
+        var cnt = srcCounts[s.id];
+        if (cnt === undefined) {
+          cnt = 0;
+          for (var m = 0; m < data.items.length; m++) if (data.items[m].source === s.id) cnt++;
+        }
+        sOpts.push('<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + ' (' + cnt + ')</option>');
+      }
+      srcSel.innerHTML = sOpts.join("");
+      srcSel.value = "all";
+    }
+  }
+
+  function bindEvents() {
+    if (state.bound) return;
+    state.bound = true;
+    var q = document.getElementById("q");
+    if (q && q.addEventListener) {
+      q.addEventListener("input", function () {
+        state.filters.q = q.value || "";
+        renderAll();
+      });
+    }
+    var ff = document.getElementById("field-filter");
+    if (ff && ff.addEventListener) {
+      ff.addEventListener("change", function () { state.filters.field = ff.value || "all"; renderList(); });
+    }
+    var sf = document.getElementById("source-filter");
+    if (sf && sf.addEventListener) {
+      sf.addEventListener("change", function () { state.filters.source = sf.value || "all"; renderList(); });
+    }
+    var so = document.getElementById("sort-select");
+    if (so && so.addEventListener) {
+      so.addEventListener("change", function () { state.filters.sort = so.value || "deadline"; renderList(); });
+    }
+    var inc = document.getElementById("include-expired");
+    if (inc && inc.addEventListener) {
+      inc.addEventListener("change", function () { state.filters.includeExpired = !!inc.checked; renderList(); });
+    }
+    var chips = document.getElementById("window-chips");
+    if (chips && chips.addEventListener) {
+      chips.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== chips && !(t.getAttribute && t.getAttribute("data-window"))) t = t.parentNode;
+        if (!t || t === chips) return;
+        state.filters.window = t.getAttribute("data-window") || "all";
+        renderAll();
+      });
+    }
+    var list = document.getElementById("grant-list");
+    if (list && list.addEventListener) {
+      list.addEventListener("click", function (ev) {
+        var btn = ev.target;
+        while (btn && btn !== list && !(btn.getAttribute && btn.getAttribute("data-action"))) btn = btn.parentNode;
+        if (!btn || btn === list) return;
+        var action = btn.getAttribute("data-action");
+        var card = btn;
+        while (card && card !== list && !(card.getAttribute && card.getAttribute("data-id"))) card = card.parentNode;
+        if (!card || card === list) return;
+        var id = card.getAttribute("data-id");
+        var item = findItemById(id);
+        if (!item) return;
+        if (action === "save") {
+          toggleSave(item);
+        } else if (action === "ics") {
+          if (!(item.deadline && parseISO(item.deadline))) {
+            toast("마감일이 표기되지 않은 공고입니다. 원문에서 확인하세요");
+            return;
+          }
+          downloadICS([item], "grant-radar-" + item.deadline + "-" + sanitizeUid(item.id).slice(-8) + ".ics");
+        }
+      });
+    }
+    var savedBtn = document.getElementById("saved-ics-btn");
+    if (savedBtn && savedBtn.addEventListener) {
+      savedBtn.addEventListener("click", function () {
+        var items = savedList();
+        if (!items.length) { toast("먼저 관심 공고를 저장해 주세요"); return; }
+        downloadICS(items, "grant-radar-saved-" + state.today + ".ics");
+      });
+    }
+    var reset = document.getElementById("empty-reset");
+    if (reset && reset.addEventListener) {
+      reset.addEventListener("click", resetFilters);
+    }
+  }
+
+  /* --------------------------------- 초기화 --------------------------------- */
+
+  function init(data) {
+    if (!data || !Array.isArray(data.items)) return false;
+    state.data = data;
+    state.items = data.items.slice();
+    state.today = data.generated_date_kst && parseISO(data.generated_date_kst) ? data.generated_date_kst : todayKST();
+    // 수집 시점보다 오늘이 지났으면 오늘 날짜 기준으로 D-Day 계산
+    var realToday = todayKST();
+    if (parseISO(realToday) && realToday > state.today) state.today = realToday;
+    state.filters = { q: "", field: "all", source: "all", window: "all", includeExpired: false, sort: "deadline" };
+    loadSaved();
+    buildFilterOptions(data);
+    bindEvents();
+    renderAll();
+    return true;
+  }
+
+  function showLoadError() {
+    var rc = document.getElementById("result-count");
+    if (rc) rc.textContent = "공고 데이터를 불러오지 못했습니다";
+    var txt = document.getElementById("status-text");
+    if (txt) txt.innerHTML = "<b>데이터 없음</b>";
+    var list = document.getElementById("grant-list");
+    if (list) {
+      list.innerHTML = '<div class="empty show" style="grid-column:1/-1"><h4>공고 데이터를 불러오지 못했습니다</h4><p>data/live-grants.json 파일이 있는지 확인하고, 수집 스크립트(python3 scripts/check_gov_grants_live.py)를 한 번 실행해 주세요.</p></div>';
+    }
+  }
+
+  function loadData() {
+    var haveFetch = typeof fetch === "function";
+    var fromFallback = function () {
+      if (typeof window !== "undefined" && window.__GRANT_RADAR_DATA__ && Array.isArray(window.__GRANT_RADAR_DATA__.items)) {
+        return window.__GRANT_RADAR_DATA__;
+      }
+      return null;
+    };
+    if (!haveFetch) return Promise.resolve(fromFallback());
+    return fetch("./data/live-grants.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        if (json && Array.isArray(json.items)) return json;
+        return fromFallback();
+      })
+      .catch(function () { return fromFallback(); });
+  }
+
+  function boot() {
+    return loadData().then(function (data) {
+      if (!data) { showLoadError(); return false; }
+      return init(data);
+    });
+  }
+
+  var GrantRadar = {
+    init: init,
+    boot: boot,
+    loadData: loadData,
+    filterItems: filterItems,
+    sortItems: sortItems,
+    daysLeft: daysLeft,
+    parseISO: parseISO,
+    ddayInfo: ddayInfo,
+    addDaysISO: addDaysISO,
+    buildICS: buildICS,
+    icsEscape: icsEscape,
+    icsFold: icsFold,
+    escapeHtml: escapeHtml,
+    toggleSave: toggleSave,
+    savedList: savedList,
+    counts: counts,
+    renderAll: renderAll,
+    state: state,
+    getView: currentView,
+    resetFilters: resetFilters
+  };
+
+  if (typeof window !== "undefined") window.GrantRadar = GrantRadar;
+  if (typeof module !== "undefined" && module.exports) module.exports = GrantRadar;
+
+  if (typeof document !== "undefined" && document && document.addEventListener && !window.__GRANT_RADAR_TEST__) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  }
+})();
+</script>
+</body>
+</html>
