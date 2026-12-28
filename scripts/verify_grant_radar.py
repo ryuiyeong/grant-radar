@@ -63,7 +63,9 @@ def main() -> int:
     check("lang=ko", doc.get("lang") == "ko")
     scripts = doc.xpath("//script")
     src_scripts = [s.get("src") for s in scripts if s.get("src")]
-    check("외부 스크립트는 로컬 데이터 1개뿐", src_scripts == ["./data/live-grants.js"], f"src={src_scripts}")
+    ga_scripts = [s for s in src_scripts if str(s).startswith("https://www.googletagmanager.com/gtag/js?id=G-")]
+    other_scripts = [s for s in src_scripts if s not in ga_scripts and s != "./data/live-grants.js"]
+    check("외부 스크립트는 로컬 데이터 1개 + GA4 gtag.js 1개뿐", len(ga_scripts) == 1 and other_scripts == [] and "https://www.googletagmanager.com/gtag/js?id=G-1C61SWYGK1" in src_scripts, f"src={src_scripts}")
     remote_links = [l for l in doc.xpath("//link/@href") if str(l).startswith("http")]
     check("원격 CSS·폰트 링크 없음", not remote_links, f"{remote_links}")
     check("iframe/외부 프레임워크 없음", not doc.xpath("//iframe"))
