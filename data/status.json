@@ -1,7 +1,7 @@
 {
-  "last_run_kst": "2026-12-28T16:31:16+09:00",
+  "last_run_kst": "2026-12-28T16:56:03+09:00",
   "ok": true,
-  "duration_ms": 32846,
+  "duration_ms": 34592,
   "total_items": 70,
   "by_status": {
     "open": 60,
@@ -14,20 +14,20 @@
     "kstartup": 30,
     "mss": 10
   },
-  "output": "apps/grant-radar/data/live-grants.json",
+  "output": "data/live-grants.json",
   "sources": [
     {
       "id": "bizinfo",
       "name": "기업마당",
       "desc": "중앙부처·지자체·유관기관 지원사업 공고",
       "list_url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do",
-      "status": "cached",
+      "status": "ok",
       "items": 30,
-      "enriched": 0,
-      "elapsed_ms": 20027,
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.bizinfo.go.kr', port=443): Max retries exceeded with url: /web/lay1/bbs/S1T122C128/AS/74/list.do?cpage=1 (Caused by ConnectTimeoutError(<HTTPSConnecti",
-      "used_cache": true,
-      "cache_items": 30
+      "enriched": 12,
+      "elapsed_ms": 19069,
+      "error": null,
+      "used_cache": false,
+      "cache_items": 0
     },
     {
       "id": "kstartup",
@@ -37,7 +37,7 @@
       "status": "ok",
       "items": 30,
       "enriched": 0,
-      "elapsed_ms": 2448,
+      "elapsed_ms": 2949,
       "error": null,
       "used_cache": false,
       "cache_items": 0
@@ -50,7 +50,7 @@
       "status": "ok",
       "items": 10,
       "enriched": 10,
-      "elapsed_ms": 10369,
+      "elapsed_ms": 12573,
       "error": null,
       "used_cache": false,
       "cache_items": 0

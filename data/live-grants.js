@@ -2,7 +2,7 @@
 window.__GRANT_RADAR_DATA__ = {
   "schema_version": 1,
   "service": "지원금·마감 레이더 2027",
-  "generated_at": "2026-12-28T16:31:16+09:00",
+  "generated_at": "2026-12-28T16:56:03+09:00",
   "generated_date_kst": "2026-12-28",
   "total": 70,
   "counts_by_source": {
@@ -22,11 +22,11 @@ window.__GRANT_RADAR_DATA__ = {
       "name": "기업마당",
       "desc": "중앙부처·지자체·유관기관 지원사업 공고",
       "list_url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do",
-      "status": "cached",
+      "status": "ok",
       "items": 30,
-      "enriched": 0,
-      "used_cache": true,
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.bizinfo.go.kr', port=443): Max retries exceeded with url: /web/lay1/bbs/S1T122C128/AS/74/list.do?cpage=1 (Caused by ConnectTimeoutError(<HTTPSConnecti"
+      "enriched": 12,
+      "used_cache": false,
+      "error": null
     },
     {
       "id": "kstartup",
@@ -74,7 +74,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179991",
@@ -100,7 +100,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180024",
@@ -126,7 +126,7 @@ window.__GRANT_RADAR_DATA__ = {
         "창업교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180000",
@@ -152,7 +152,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179910",
@@ -179,7 +179,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128546",
@@ -216,7 +216,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#공작기계"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128550",
@@ -252,7 +252,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경영"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128549",
@@ -285,7 +285,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#금융"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180027",
@@ -312,7 +312,7 @@ window.__GRANT_RADAR_DATA__ = {
         "글로벌"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179997",
@@ -339,7 +339,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179976",
@@ -365,7 +365,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179938",
@@ -392,7 +392,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179921",
@@ -418,7 +418,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179969",
@@ -444,7 +444,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180003",
@@ -470,7 +470,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179853",
@@ -496,7 +496,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179866",
@@ -523,7 +523,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180023",
@@ -549,7 +549,7 @@ window.__GRANT_RADAR_DATA__ = {
         "행사ㆍ네트워크"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179930",
@@ -576,7 +576,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073327",
@@ -599,7 +599,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180012",
@@ -625,7 +625,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179920",
@@ -651,7 +651,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128539",
@@ -688,7 +688,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#수출"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128534",
@@ -725,7 +725,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중소벤처기업부"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180007",
@@ -752,7 +752,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179985",
@@ -779,7 +779,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128535",
@@ -816,7 +816,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#강원"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179980",
@@ -842,7 +842,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128538",
@@ -879,7 +879,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경북"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179999",
@@ -905,7 +905,7 @@ window.__GRANT_RADAR_DATA__ = {
         "행사ㆍ네트워크"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128556",
@@ -942,7 +942,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#마을기업"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128553",
@@ -979,7 +979,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경북"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:179992",
@@ -1006,7 +1006,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128533",
@@ -1043,7 +1043,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중소기업"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180011",
@@ -1069,7 +1069,7 @@ window.__GRANT_RADAR_DATA__ = {
         "인력"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128536",
@@ -1106,7 +1106,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#전시회"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128531",
@@ -1143,7 +1143,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#반도체"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180018",
@@ -1169,7 +1169,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073480",
@@ -1192,7 +1192,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180025",
@@ -1218,7 +1218,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180030",
@@ -1244,7 +1244,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128557",
@@ -1266,7 +1266,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073396",
@@ -1289,7 +1289,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128558",
@@ -1311,7 +1311,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128562",
@@ -1333,7 +1333,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180014",
@@ -1359,7 +1359,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128537",
@@ -1381,7 +1381,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180026",
@@ -1408,7 +1408,7 @@ window.__GRANT_RADAR_DATA__ = {
         "창업교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073477",
@@ -1431,7 +1431,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128543",
@@ -1453,7 +1453,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128542",
@@ -1475,7 +1475,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128544",
@@ -1497,7 +1497,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128545",
@@ -1519,7 +1519,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128559",
@@ -1541,7 +1541,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128552",
@@ -1563,7 +1563,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180004",
@@ -1589,7 +1589,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128551",
@@ -1611,7 +1611,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128540",
@@ -1633,7 +1633,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128532",
@@ -1655,7 +1655,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "kstartup:180009",
@@ -1681,7 +1681,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128555",
@@ -1703,7 +1703,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128560",
@@ -1725,7 +1725,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128548",
@@ -1747,7 +1747,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128561",
@@ -1769,7 +1769,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128547",
@@ -1791,7 +1791,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:30:44+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073588",
@@ -1814,7 +1814,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073564",
@@ -1837,7 +1837,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073557",
@@ -1860,7 +1860,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073556",
@@ -1883,7 +1883,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     },
     {
       "id": "mss:1073534",
@@ -1906,7 +1906,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:31:16+09:00"
+      "collected_at": "2026-12-28T16:56:03+09:00"
     }
   ]
 };
