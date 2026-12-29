@@ -2,8 +2,8 @@
 window.__GRANT_RADAR_DATA__ = {
   "schema_version": 1,
   "service": "지원금·마감 레이더 2027",
-  "generated_at": "2026-12-28T16:56:03+09:00",
-  "generated_date_kst": "2026-12-28",
+  "generated_at": "2026-12-29T10:02:29+09:00",
+  "generated_date_kst": "2026-12-29",
   "total": 70,
   "counts_by_source": {
     "bizinfo": 30,
@@ -11,10 +11,10 @@ window.__GRANT_RADAR_DATA__ = {
     "mss": 10
   },
   "counts_by_status": {
-    "open": 60,
+    "open": 58,
     "rolling": 5,
-    "unknown": 5,
-    "due_within_7d": 25
+    "unknown": 7,
+    "due_within_7d": 22
   },
   "sources": [
     {
@@ -54,81 +54,6 @@ window.__GRANT_RADAR_DATA__ = {
   "note": "각 기관 공개 페이지에서 자동 수집한 실제 공고 스냅샷입니다. 최종 신청 조건·마감은 원문 공고를 확인하세요.",
   "items": [
     {
-      "id": "mss:1073403",
-      "source": "mss",
-      "source_name": "중소벤처기업부",
-      "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
-      "category": "사업공고",
-      "region": "",
-      "ministry": "중소벤처기업부",
-      "agency": "창업생태계과",
-      "doc_no": "2026 – 680",
-      "start_date": "2026-12-17",
-      "deadline": "2026-12-28",
-      "period_text": "2026-12-17 ~ 2026-12-28",
-      "registered_date": "2026-12-17",
-      "status": "open",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073403&parentSeq=1073403",
-      "summary": "2026년 하반기 창업보육센터 신규 사업자 모집 공고를 붙임과 같이 게시합니다.",
-      "apply_method": "",
-      "contact": "",
-      "tags": [],
-      "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
-    },
-    {
-      "id": "kstartup:179991",
-      "source": "kstartup",
-      "source_name": "K-Startup",
-      "title": "2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집",
-      "category": "사업화",
-      "region": "",
-      "ministry": "야탑유스센터",
-      "agency": "야탑유스센터",
-      "doc_no": "",
-      "start_date": "2026-12-21",
-      "deadline": "2026-12-28",
-      "period_text": "2026-12-21 ~ 2026-12-28",
-      "dday_text": "오늘마감",
-      "registered_date": "2026-12-17",
-      "status": "open",
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991",
-      "summary": "",
-      "apply_method": "",
-      "contact": "",
-      "tags": [
-        "사업화"
-      ],
-      "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
-    },
-    {
-      "id": "kstartup:180024",
-      "source": "kstartup",
-      "source_name": "K-Startup",
-      "title": "[소담스퀘어 당산] 트렌드 코리아 2027 공동 저자 초청 소상공인 무료 온라인 특강",
-      "category": "창업교육",
-      "region": "",
-      "ministry": "(주)오픈놀",
-      "agency": "(주)오픈놀",
-      "doc_no": "",
-      "start_date": "2026-12-23",
-      "deadline": "2026-12-28",
-      "period_text": "2026-12-23 ~ 2026-12-28",
-      "dday_text": "오늘마감",
-      "registered_date": "2026-12-23",
-      "status": "open",
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180024",
-      "summary": "",
-      "apply_method": "",
-      "contact": "",
-      "tags": [
-        "창업교육"
-      ],
-      "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
-    },
-    {
       "id": "kstartup:180000",
       "source": "kstartup",
       "source_name": "K-Startup",
@@ -141,7 +66,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-16",
       "deadline": "2026-12-29",
       "period_text": "2026-12-16 ~ 2026-12-29",
-      "dday_text": "D-1",
+      "dday_text": "오늘마감",
       "registered_date": "2026-12-16",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180000",
@@ -152,7 +77,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179910",
@@ -167,7 +92,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-11-27",
       "deadline": "2026-12-29",
       "period_text": "2026-11-27 ~ 2026-12-29",
-      "dday_text": "D-1",
+      "dday_text": "오늘마감",
       "registered_date": "2026-12-17",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179910",
@@ -179,7 +104,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128546",
@@ -216,7 +141,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#공작기계"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128550",
@@ -252,7 +177,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경영"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128549",
@@ -285,7 +210,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#금융"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180027",
@@ -300,7 +225,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-24",
       "deadline": "2026-12-30",
       "period_text": "2026-12-24 ~ 2026-12-30",
-      "dday_text": "D-2",
+      "dday_text": "D-1",
       "registered_date": "2026-12-24",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027",
@@ -312,7 +237,7 @@ window.__GRANT_RADAR_DATA__ = {
         "글로벌"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179997",
@@ -327,7 +252,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-14",
       "deadline": "2026-12-30",
       "period_text": "2026-12-14 ~ 2026-12-30",
-      "dday_text": "D-2",
+      "dday_text": "D-1",
       "registered_date": "2026-12-17",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997",
@@ -339,7 +264,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179976",
@@ -354,7 +279,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-09",
       "deadline": "2026-12-31",
       "period_text": "2026-12-09 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-12-17",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976",
@@ -365,7 +290,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179938",
@@ -380,7 +305,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-01",
       "deadline": "2026-12-31",
       "period_text": "2026-12-01 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-12-02",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179938",
@@ -392,7 +317,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179921",
@@ -407,7 +332,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-01",
       "deadline": "2026-12-31",
       "period_text": "2026-12-01 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-11-30",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179921",
@@ -418,7 +343,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179969",
@@ -433,7 +358,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-07",
       "deadline": "2026-12-31",
       "period_text": "2026-12-07 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-12-09",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179969",
@@ -444,7 +369,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180003",
@@ -459,7 +384,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-15",
       "deadline": "2026-12-31",
       "period_text": "2026-12-15 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-12-18",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180003",
@@ -470,7 +395,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179853",
@@ -485,7 +410,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-11-20",
       "deadline": "2026-12-31",
       "period_text": "2026-11-20 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-11-24",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853",
@@ -496,34 +421,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
-    },
-    {
-      "id": "kstartup:179866",
-      "source": "kstartup",
-      "source_name": "K-Startup",
-      "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
-      "category": "교육",
-      "region": "",
-      "ministry": "창업보육센터 지원",
-      "agency": "창업보육센터 지원",
-      "doc_no": "",
-      "start_date": "2026-11-23",
-      "deadline": "2026-12-31",
-      "period_text": "2026-11-23 ~ 2026-12-31",
-      "dday_text": "D-3",
-      "registered_date": "2026-11-24",
-      "status": "open",
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179866",
-      "summary": "",
-      "apply_method": "",
-      "contact": "",
-      "tags": [
-        "교육",
-        "시설ㆍ공간ㆍ보육"
-      ],
-      "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180023",
@@ -538,7 +436,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-22",
       "deadline": "2026-12-31",
       "period_text": "2026-12-22 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-12-23",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180023",
@@ -549,7 +447,7 @@ window.__GRANT_RADAR_DATA__ = {
         "행사ㆍ네트워크"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179930",
@@ -564,7 +462,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-01",
       "deadline": "2026-12-31",
       "period_text": "2026-12-01 ~ 2026-12-31",
-      "dday_text": "D-3",
+      "dday_text": "D-2",
       "registered_date": "2026-12-02",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179930",
@@ -576,30 +474,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
-    },
-    {
-      "id": "mss:1073327",
-      "source": "mss",
-      "source_name": "중소벤처기업부",
-      "title": "｢소상공인 경영안정 바우처 지원사업｣ 시행 수정 공고",
-      "category": "사업공고",
-      "region": "",
-      "ministry": "중소벤처기업부",
-      "agency": "소상공인경영안정지원과",
-      "doc_no": "중소벤처기업부 공고 제2026–673호",
-      "start_date": "2026-02-09",
-      "deadline": "2026-12-31",
-      "period_text": "2026-02-09 ~ 2026-12-31",
-      "registered_date": "2026-12-14",
-      "status": "open",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073327&parentSeq=1073327",
-      "summary": "\"2026년도 소상공인 경영안정 바우처 지원사업\" 시행계획을 다음과 같이 시행 수정 공고합니다. ㅇ 접수 마감일 변경 : 2026년 12월 31일(목) 18시까지 ㅇ 바우처 사용 기한 변경 : 2027년 2월 26일(금)까지",
-      "apply_method": "",
-      "contact": "",
-      "tags": [],
-      "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180012",
@@ -614,7 +489,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-18",
       "deadline": "2027-01-03",
       "period_text": "2026-12-18 ~ 2027-01-03",
-      "dday_text": "D-6",
+      "dday_text": "D-5",
       "registered_date": "2026-12-21",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180012",
@@ -625,7 +500,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179920",
@@ -640,7 +515,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-01",
       "deadline": "2027-01-03",
       "period_text": "2026-12-01 ~ 2027-01-03",
-      "dday_text": "D-6",
+      "dday_text": "D-5",
       "registered_date": "2026-11-30",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179920",
@@ -651,7 +526,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128539",
@@ -688,7 +563,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#수출"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128534",
@@ -725,7 +600,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중소벤처기업부"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180007",
@@ -740,7 +615,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-17",
       "deadline": "2027-01-04",
       "period_text": "2026-12-17 ~ 2027-01-04",
-      "dday_text": "D-7",
+      "dday_text": "D-6",
       "registered_date": "2026-12-18",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180007",
@@ -752,7 +627,33 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
+    },
+    {
+      "id": "kstartup:180033",
+      "source": "kstartup",
+      "source_name": "K-Startup",
+      "title": "2027년 지역 제조창업허브 협업기관(제조 전문기업) 모집 공고",
+      "category": "시설ㆍ공간ㆍ보육",
+      "region": "",
+      "ministry": "(재)울산테크노파크",
+      "agency": "(재)울산테크노파크",
+      "doc_no": "",
+      "start_date": "2026-12-28",
+      "deadline": "2027-01-05",
+      "period_text": "2026-12-28 ~ 2027-01-05",
+      "dday_text": "D-7",
+      "registered_date": "2026-12-28",
+      "status": "open",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180033",
+      "summary": "",
+      "apply_method": "",
+      "contact": "",
+      "tags": [
+        "시설ㆍ공간ㆍ보육"
+      ],
+      "enriched": false,
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179985",
@@ -767,7 +668,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-10",
       "deadline": "2027-01-05",
       "period_text": "2026-12-10 ~ 2027-01-05",
-      "dday_text": "D-8",
+      "dday_text": "D-7",
       "registered_date": "2026-12-11",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179985",
@@ -779,7 +680,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128535",
@@ -816,7 +717,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#강원"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179980",
@@ -831,7 +732,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2027-01-04",
       "deadline": "2027-01-06",
       "period_text": "2027-01-04 ~ 2027-01-06",
-      "dday_text": "D-9",
+      "dday_text": "D-8",
       "registered_date": "2026-12-10",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179980",
@@ -842,7 +743,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128538",
@@ -879,7 +780,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경북"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179999",
@@ -894,7 +795,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-21",
       "deadline": "2027-01-07",
       "period_text": "2026-12-21 ~ 2027-01-07",
-      "dday_text": "D-10",
+      "dday_text": "D-9",
       "registered_date": "2026-12-14",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179999",
@@ -905,7 +806,7 @@ window.__GRANT_RADAR_DATA__ = {
         "행사ㆍ네트워크"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128556",
@@ -942,7 +843,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#마을기업"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128553",
@@ -979,7 +880,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경북"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:179992",
@@ -994,7 +895,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-14",
       "deadline": "2027-01-10",
       "period_text": "2026-12-14 ~ 2027-01-10",
-      "dday_text": "D-13",
+      "dday_text": "D-12",
       "registered_date": "2026-12-18",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179992",
@@ -1006,7 +907,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128533",
@@ -1043,7 +944,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중소기업"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180011",
@@ -1058,7 +959,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-11",
       "deadline": "2027-01-12",
       "period_text": "2026-12-11 ~ 2027-01-12",
-      "dday_text": "D-15",
+      "dday_text": "D-14",
       "registered_date": "2026-12-18",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011",
@@ -1069,7 +970,7 @@ window.__GRANT_RADAR_DATA__ = {
         "인력"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128536",
@@ -1106,7 +1007,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#전시회"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128531",
@@ -1143,7 +1044,33 @@ window.__GRANT_RADAR_DATA__ = {
         "#반도체"
       ],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
+    },
+    {
+      "id": "kstartup:180028",
+      "source": "kstartup",
+      "source_name": "K-Startup",
+      "title": "2026년 강원연구개발특구육성(R&D)사업」강원 특구 배치 프로그램 2기",
+      "category": "사업화",
+      "region": "",
+      "ministry": "재단법인 강원창조경제혁신센터",
+      "agency": "재단법인 강원창조경제혁신센터",
+      "doc_no": "",
+      "start_date": "2026-12-24",
+      "deadline": "2027-01-13",
+      "period_text": "2026-12-24 ~ 2027-01-13",
+      "dday_text": "D-15",
+      "registered_date": "2026-12-28",
+      "status": "open",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180028",
+      "summary": "",
+      "apply_method": "",
+      "contact": "",
+      "tags": [
+        "사업화"
+      ],
+      "enriched": false,
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180018",
@@ -1158,7 +1085,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-29",
       "deadline": "2027-01-13",
       "period_text": "2026-12-29 ~ 2027-01-13",
-      "dday_text": "D-16",
+      "dday_text": "D-15",
       "registered_date": "2026-12-21",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180018",
@@ -1169,7 +1096,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073480",
@@ -1192,7 +1119,33 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
+    },
+    {
+      "id": "kstartup:180029",
+      "source": "kstartup",
+      "source_name": "K-Startup",
+      "title": "[서귀포시 스타트업베이] 2027년 서귀포시 STARTUPBAY 입주기업 9기 추가 모집(~1/13)",
+      "category": "시설ㆍ공간ㆍ보육",
+      "region": "",
+      "ministry": "서귀포시 스타트업베이",
+      "agency": "서귀포시 스타트업베이",
+      "doc_no": "",
+      "start_date": "2026-12-24",
+      "deadline": "2027-01-13",
+      "period_text": "2026-12-24 ~ 2027-01-13",
+      "dday_text": "D-15",
+      "registered_date": "2026-12-28",
+      "status": "open",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180029",
+      "summary": "",
+      "apply_method": "",
+      "contact": "",
+      "tags": [
+        "시설ㆍ공간ㆍ보육"
+      ],
+      "enriched": false,
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180025",
@@ -1207,7 +1160,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-24",
       "deadline": "2027-01-13",
       "period_text": "2026-12-24 ~ 2027-01-13",
-      "dday_text": "D-16",
+      "dday_text": "D-15",
       "registered_date": "2026-12-23",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180025",
@@ -1218,7 +1171,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180030",
@@ -1233,7 +1186,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-17",
       "deadline": "2027-01-14",
       "period_text": "2026-12-17 ~ 2027-01-14",
-      "dday_text": "D-17",
+      "dday_text": "D-16",
       "registered_date": "2026-12-24",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030",
@@ -1244,7 +1197,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128557",
@@ -1266,7 +1219,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073396",
@@ -1289,7 +1242,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128558",
@@ -1311,7 +1264,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128562",
@@ -1333,7 +1286,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180014",
@@ -1348,7 +1301,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-18",
       "deadline": "2027-01-17",
       "period_text": "2026-12-18 ~ 2027-01-17",
-      "dday_text": "D-20",
+      "dday_text": "D-19",
       "registered_date": "2026-12-21",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180014",
@@ -1359,7 +1312,7 @@ window.__GRANT_RADAR_DATA__ = {
         "시설ㆍ공간ㆍ보육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128537",
@@ -1381,7 +1334,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180026",
@@ -1396,7 +1349,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-23",
       "deadline": "2027-01-18",
       "period_text": "2026-12-23 ~ 2027-01-18",
-      "dday_text": "D-21",
+      "dday_text": "D-20",
       "registered_date": "2026-12-23",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180026",
@@ -1408,7 +1361,7 @@ window.__GRANT_RADAR_DATA__ = {
         "창업교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073477",
@@ -1431,7 +1384,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128543",
@@ -1453,7 +1406,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128542",
@@ -1475,7 +1428,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128544",
@@ -1497,7 +1450,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128545",
@@ -1519,7 +1472,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128559",
@@ -1541,7 +1494,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128552",
@@ -1563,7 +1516,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180004",
@@ -1578,7 +1531,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-16",
       "deadline": "2027-01-29",
       "period_text": "2026-12-16 ~ 2027-01-29",
-      "dday_text": "D-32",
+      "dday_text": "D-31",
       "registered_date": "2026-12-18",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004",
@@ -1589,7 +1542,7 @@ window.__GRANT_RADAR_DATA__ = {
         "멘토링ㆍ컨설팅ㆍ교육"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128551",
@@ -1611,7 +1564,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128540",
@@ -1633,7 +1586,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128532",
@@ -1655,7 +1608,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "kstartup:180009",
@@ -1670,7 +1623,7 @@ window.__GRANT_RADAR_DATA__ = {
       "start_date": "2026-12-23",
       "deadline": "2027-12-31",
       "period_text": "2026-12-23 ~ 2027-12-31",
-      "dday_text": "D-368",
+      "dday_text": "D-367",
       "registered_date": "2026-12-23",
       "status": "open",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180009",
@@ -1681,7 +1634,7 @@ window.__GRANT_RADAR_DATA__ = {
         "사업화"
       ],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128555",
@@ -1703,7 +1656,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128560",
@@ -1725,7 +1678,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128548",
@@ -1747,7 +1700,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128561",
@@ -1769,7 +1722,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128547",
@@ -1791,7 +1744,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073588",
@@ -1814,7 +1767,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073564",
@@ -1837,7 +1790,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073557",
@@ -1860,7 +1813,30 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
+    },
+    {
+      "id": "mss:1073760",
+      "source": "mss",
+      "source_name": "중소벤처기업부",
+      "title": "2027년 중소벤처기업부 소상공인 지원사업 통합 공고",
+      "category": "사업공고",
+      "region": "",
+      "ministry": "중소벤처기업부",
+      "agency": "소상공인정책과",
+      "doc_no": "제2026-702호",
+      "start_date": null,
+      "deadline": null,
+      "period_text": "신청기간 미표기 (공고문 확인)",
+      "registered_date": "2026-12-29",
+      "status": "unknown",
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760&parentSeq=1073760",
+      "summary": "중소벤처기업부 공고 제2026-702호 2027년 중소벤처기업부 소상공인 지원사업 통합 공고 소상공인의 경영부담을 줄이고, 유망 소상공인의 성장 가능성을 극대화하기 위해 '2027년 소상공인 지원사업'을 공고합니다. (공고 내용은 첨부파일 참조) 2026년 12월 29일 중소벤처기업부 장관",
+      "apply_method": "",
+      "contact": "",
+      "tags": [],
+      "enriched": true,
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073556",
@@ -1883,7 +1859,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
     },
     {
       "id": "mss:1073534",
@@ -1906,7 +1882,30 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2026-12-28T16:56:03+09:00"
+      "collected_at": "2026-12-29T10:02:29+09:00"
+    },
+    {
+      "id": "mss:1073403",
+      "source": "mss",
+      "source_name": "중소벤처기업부",
+      "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+      "category": "사업공고",
+      "region": "",
+      "ministry": "중소벤처기업부",
+      "agency": "창업생태계과",
+      "doc_no": "2026 – 680",
+      "start_date": "2026-12-17",
+      "deadline": "2026-12-28",
+      "period_text": "2026-12-17 ~ 2026-12-28",
+      "registered_date": "2026-12-17",
+      "status": "open",
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073403&parentSeq=1073403",
+      "summary": "2026년 하반기 창업보육센터 신규 사업자 모집 공고를 붙임과 같이 게시합니다.",
+      "apply_method": "",
+      "contact": "",
+      "tags": [],
+      "enriched": true,
+      "collected_at": "2026-12-29T10:02:29+09:00"
     }
   ]
 };
