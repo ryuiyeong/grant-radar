@@ -1,12 +1,12 @@
 {
-  "last_run_kst": "2026-12-30T09:34:15+09:00",
+  "last_run_kst": "2026-12-31T09:34:11+09:00",
   "ok": true,
-  "duration_ms": 42409,
+  "duration_ms": 34118,
   "total_items": 70,
   "by_status": {
-    "open": 57,
-    "rolling": 5,
-    "unknown": 8,
+    "open": 56,
+    "rolling": 3,
+    "unknown": 11,
     "due_within_7d": 20
   },
   "counts_by_source": {
@@ -24,7 +24,7 @@
       "status": "ok",
       "items": 30,
       "enriched": 12,
-      "elapsed_ms": 22830,
+      "elapsed_ms": 19073,
       "error": null,
       "used_cache": false,
       "cache_items": 0
@@ -37,7 +37,7 @@
       "status": "ok",
       "items": 30,
       "enriched": 0,
-      "elapsed_ms": 3874,
+      "elapsed_ms": 3509,
       "error": null,
       "used_cache": false,
       "cache_items": 0
@@ -50,7 +50,7 @@
       "status": "ok",
       "items": 10,
       "enriched": 10,
-      "elapsed_ms": 15703,
+      "elapsed_ms": 11535,
       "error": null,
       "used_cache": false,
       "cache_items": 0
