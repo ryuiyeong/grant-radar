@@ -233,13 +233,57 @@ def extract_region(title: str) -> str:
 def deadline_sort_key(item: dict[str, Any], today: str) -> tuple:
     dl = item.get("deadline")
     status = item.get("status")
-    if dl and status == "open":
-        if dl >= today:
+    if dl and status in ("open", "closed"):
+        if status == "open" and dl >= today:
             return (0, dl, item.get("title", ""))
-        return (3, dl, item.get("title", ""))  # 이미 마감
+        return (3, dl, item.get("title", ""))  # 이미 마감(closed)
     if status == "rolling":
         return (1, "9999-12-31", item.get("title", ""))
     return (2, "9999-12-31", item.get("title", ""))
+
+
+STATUS_VALUES = ("open", "closed", "rolling", "unknown")
+
+
+def normalize_statuses(items: list[dict[str, Any]], today: str) -> None:
+    """기준일(today, KST) 기준으로 각 항목의 status를 제자리 정규화한다.
+
+    - open인데 마감일(deadline)이 today보다 이전 → closed(이미 마감)
+    - open인데 마감일이 없거나 YYYY-MM-DD 형식이 아니면 → unknown
+    rolling(상시·소진시)·unknown(기간 미표기)은 그대로 둔다.
+    """
+    for it in items:
+        if it.get("status") != "open":
+            continue
+        dl = it.get("deadline")
+        if not dl or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dl)):
+            it["status"] = "unknown"
+        elif str(dl) < today:
+            it["status"] = "closed"
+
+
+def compute_counts_by_status(items: list[dict[str, Any]], today: str) -> dict[str, int]:
+    """최종 항목 배열에서 상태별 카운트를 직접 계산한다.
+
+    counts_by_status 메타가 항목의 status와 항상 1:1로 맞도록 하는 단일 계산원.
+    due_within_7d = 오늘이나 앞으로 7일 안(0 <= 오늘로부터 남은 일수 <= 7)에
+    마감하는 open 공고 수.
+    """
+    counts = {"open": 0, "closed": 0, "rolling": 0, "unknown": 0, "due_within_7d": 0}
+    today_d = dt.date.fromisoformat(today)
+    for it in items:
+        status = it.get("status")
+        if status not in STATUS_VALUES:
+            status = "unknown"
+        counts[status] += 1
+        if status == "open" and it.get("deadline"):
+            try:
+                delta = (dt.date.fromisoformat(str(it["deadline"])) - today_d).days
+            except ValueError:
+                continue
+            if 0 <= delta <= 7:
+                counts["due_within_7d"] += 1
+    return counts
 
 
 # ---------------------------------------------------------------------------
@@ -833,23 +877,14 @@ def main(argv: list[str] | None = None) -> int:
     merged = list(dedup.values())
     for it in merged:
         it.setdefault("collected_at", run_ts)
+    # 기준일(today) 기준 상태 정규화: 마감일이 지난 open 공고는 closed로 전환한다.
+    normalize_statuses(merged, today)
     merged.sort(key=lambda it: deadline_sort_key(it, today))
 
-    open_cnt = sum(1 for it in merged if it.get("status") == "open" and (it.get("deadline") or "") >= today)
-    soon7 = sum(
-        1
-        for it in merged
-        if it.get("status") == "open"
-        and it.get("deadline")
-        and 0 <= (dt.date.fromisoformat(it["deadline"]) - dt.date.fromisoformat(today)).days <= 7
-    )
     by_source = {s["id"]: s["items"] for s in source_status}
-    by_status = {
-        "open": sum(1 for it in merged if it.get("status") == "open" and (it.get("deadline") or "") >= today),
-        "rolling": sum(1 for it in merged if it.get("status") == "rolling"),
-        "unknown": sum(1 for it in merged if it.get("status") == "unknown" or (it.get("status") == "open" and (it.get("deadline") or "") < today)),
-        "due_within_7d": soon7,
-    }
+    # 메타 카운트는 항상 최종 항목 배열에서 직접 계산한다(항목 ↔ 메타 100% 일치).
+    by_status = compute_counts_by_status(merged, today)
+    soon7 = by_status["due_within_7d"]
 
     ok_any = any(s["status"] in ("ok", "cached") for s in source_status) and len(merged) > 0
     duration_ms = int((time.time() - started) * 1000)
@@ -858,6 +893,7 @@ def main(argv: list[str] | None = None) -> int:
         "schema_version": 1,
         "service": "지원금·마감 레이더 2027",
         "generated_at": run_ts,
+        "updated_at": run_ts,
         "generated_date_kst": today,
         "total": len(merged),
         "counts_by_source": by_source,

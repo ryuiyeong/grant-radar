@@ -101,6 +101,33 @@ def main() -> int:
     src_names = [s.get("name") for s in data.get("sources", [])]
     check("3개 소스 메타 존재", len(src_names) == 3, f"{src_names}")
 
+    print("== 2-1. 상태·집계 정합성 (기준일 " + today + ") ==")
+    from collections import Counter
+    status_counts = Counter(it.get("status") for it in items)
+    bad_status = [it.get("id") for it in items if it.get("status") not in ("open", "closed", "rolling", "unknown")]
+    check("모든 항목 status가 open/closed/rolling/unknown 중 하나", not bad_status, f"이상={bad_status[:3]}")
+    expired_open = [it.get("id") for it in items if it.get("status") == "open" and it.get("deadline") and it["deadline"] < today]
+    check("마감일이 기준일보다 지난 open 공고 0건", not expired_open, f"{len(expired_open)}건 {expired_open[:3]}")
+    open_nodate = [it.get("id") for it in items if it.get("status") == "open" and not it.get("deadline")]
+    check("open 공고는 모두 마감일 보유", not open_nodate, f"{open_nodate[:3]}")
+    closed_future = [it.get("id") for it in items if it.get("status") == "closed" and (not it.get("deadline") or it["deadline"] >= today)]
+    check("closed 공고는 모두 기준일 이전 마감", not closed_future, f"{closed_future[:3]}")
+    cbs = data.get("counts_by_status") or {}
+    for st in ("open", "closed", "rolling", "unknown"):
+        check(f"counts_by_status['{st}'] == 항목 status '{st}' 수", cbs.get(st) == status_counts.get(st, 0), f"메타={cbs.get(st)} 항목={status_counts.get(st, 0)}")
+    status_sum = sum(int(cbs.get(st, 0)) for st in ("open", "closed", "rolling", "unknown"))
+    check("counts_by_status 상태 합 == total == 항목 수", status_sum == data.get("total") == len(items), f"합={status_sum} total={data.get('total')} 항목={len(items)}")
+    due7_py = sum(
+        1 for it in items
+        if it.get("status") == "open" and it.get("deadline")
+        and 0 <= (__import__("datetime").date.fromisoformat(it["deadline"]) - __import__("datetime").date.fromisoformat(today)).days <= 7
+    )
+    check("counts_by_status['due_within_7d'] == open 중 7일 내 마감 수", cbs.get("due_within_7d") == due7_py, f"메타={cbs.get('due_within_7d')} 항목={due7_py}")
+    src_counts = Counter(it.get("source") for it in items)
+    cbsrc = data.get("counts_by_source") or {}
+    check("counts_by_source == 항목 출처 집계", all(cbsrc.get(k) == v for k, v in src_counts.items()) and sum(cbsrc.values()) == len(items), f"메타={cbsrc} 항목={dict(src_counts)}")
+    check("기준일 메타(generated_date_kst) = today", today == data.get("generated_date_kst"), str(data.get("generated_date_kst")))
+
     print("== 3. 구독·안내 문구 ==")
     plain = re.sub(r"<[^>]+>", " ", html_text)
     plain = re.sub(r"\s+", " ", plain)
