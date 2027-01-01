@@ -1,18 +1,19 @@
 {
-  "last_run_kst": "2027-01-01T09:36:38+09:00",
+  "last_run_kst": "2027-01-02T07:34:11+09:00",
   "ok": true,
-  "duration_ms": 32218,
+  "duration_ms": 0,
   "total_items": 70,
   "by_status": {
-    "open": 46,
+    "open": 45,
+    "closed": 12,
     "rolling": 9,
-    "unknown": 15,
-    "due_within_7d": 10
+    "unknown": 4,
+    "due_within_7d": 9
   },
   "counts_by_source": {
-    "bizinfo": 30,
+    "mss": 10,
     "kstartup": 30,
-    "mss": 10
+    "bizinfo": 30
   },
   "output": "data/live-grants.json",
   "sources": [

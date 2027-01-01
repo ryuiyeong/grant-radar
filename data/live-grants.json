@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
   "service": "지원금·마감 레이더 2027",
-  "generated_at": "2027-01-01T09:36:38+09:00",
-  "generated_date_kst": "2027-01-01",
+  "generated_at": "2027-01-02T07:34:11+09:00",
+  "generated_date_kst": "2027-01-02",
   "total": 70,
   "counts_by_source": {
-    "bizinfo": 30,
+    "mss": 10,
     "kstartup": 30,
-    "mss": 10
+    "bizinfo": 30
   },
   "counts_by_status": {
-    "open": 46,
+    "open": 45,
+    "closed": 12,
     "rolling": 9,
-    "unknown": 15,
-    "due_within_7d": 10
+    "unknown": 4,
+    "due_within_7d": 9
   },
   "sources": [
     {
@@ -66,7 +67,7 @@
       "deadline": "2027-01-01",
       "period_text": "2027-01-01 ~",
       "registered_date": "2026-12-30",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073854&parentSeq=1073854",
       "summary": "중소벤처기업부 공고 제2026-710호 2027년 소상공인 고용보험료 지원사업 공고 자영업자 고용보험에 가입한 소상공인에게 보험료를 지원하여 비용 부담을 완화하기 위한 ｢2027년 소상공인 고용보험료 지원사업｣을 공고합니다. (공고 내용은 첨부파일 참조) 2026년 12월 30일 중소벤처기업부 장관",
       "apply_method": "",
@@ -1644,7 +1645,7 @@
       "deadline": "2026-12-29",
       "period_text": "2026-12-29 ~ 2026-01-18",
       "registered_date": "2026-12-29",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073770&parentSeq=1073770",
       "summary": "중소벤처기업부 공고 제2026-703호 2027년 「중소기업 스마트서비스 지원」 사업 주관기관 모집 공고 중소기업 서비스 혁신을 위해 빅데이터, 인공지능(AI)을 활용한 BM·서비스 고도화를 지원하는 「중소기업 스마트서비스 지원」 사업에 참여할 주관기관을 다음과 같이 모집합니다. ※ 세부 내용은 첨부파일 참조 ※ 본 공고는 사업 운영을 담당할 주관기관 모집 공고이며, 참여기업은 별도 공고를 통해 모집 예정(’27. 2월) 2026년 12월 29일 중소벤처기업부장관",
       "apply_method": "",
@@ -1667,7 +1668,7 @@
       "deadline": "2026-12-30",
       "period_text": "2026-12-30 ~",
       "registered_date": "2026-12-29",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073766&parentSeq=1073766",
       "summary": "중소벤처기업부 공고 제2026-701호 2027년 글로벌 강소기업 1,000+ 프로젝트 참여기업 모집공고 수출 선도기업 육성을 위한 중소벤처기업부 「글로벌 강소기업 1,000+ 프로젝트」 참여기업 모집계획을 다음과 같이 공고합니다. 2026년 12월 29일 중소벤처기업부 장관",
       "apply_method": "",
@@ -1690,7 +1691,7 @@
       "deadline": "2026-12-30",
       "period_text": "2026-12-30 ~",
       "registered_date": "2026-12-29",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073765&parentSeq=1073765",
       "summary": "중소벤처기업부 공고 제2026-700호 2027년도 수출지원기반활용사업 참여기업 모집공고(중소벤처기업부 소관 수출성장패키지사업) 2027년도 수출지원기반활용사업 수출성장패키지 참여기업 1차 모집 시행계획을 다음과 같이 공고합니다. 2026년 12월 29일 중소벤처기업부 장관",
       "apply_method": "",
@@ -1714,7 +1715,7 @@
       "period_text": "2026-12-09 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-12-17",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976",
       "summary": "",
       "apply_method": "",
@@ -1740,7 +1741,7 @@
       "period_text": "2026-11-01 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-11-02",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179675",
       "summary": "",
       "apply_method": "",
@@ -1766,7 +1767,7 @@
       "period_text": "2026-12-01 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-12-02",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179938",
       "summary": "",
       "apply_method": "",
@@ -1793,7 +1794,7 @@
       "period_text": "2026-12-01 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-11-30",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179921",
       "summary": "",
       "apply_method": "",
@@ -1819,7 +1820,7 @@
       "period_text": "2026-12-07 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-12-09",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179969",
       "summary": "",
       "apply_method": "",
@@ -1845,7 +1846,7 @@
       "period_text": "2026-12-15 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-12-18",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180003",
       "summary": "",
       "apply_method": "",
@@ -1871,7 +1872,7 @@
       "period_text": "2026-11-20 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-11-24",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853",
       "summary": "",
       "apply_method": "",
@@ -1897,7 +1898,7 @@
       "period_text": "2026-12-01 ~ 2026-12-31",
       "dday_text": "오늘마감",
       "registered_date": "2026-12-02",
-      "status": "open",
+      "status": "closed",
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179930",
       "summary": "",
       "apply_method": "",
@@ -1909,5 +1910,6 @@
       "enriched": false,
       "collected_at": "2026-12-31T09:34:11+09:00"
     }
-  ]
+  ],
+  "updated_at": "2027-01-02T07:34:11+09:00"
 }
