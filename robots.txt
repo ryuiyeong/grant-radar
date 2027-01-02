@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ryuiyeong.github.io/grant-radar/sitemap.xml
