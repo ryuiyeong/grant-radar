@@ -2,13 +2,14 @@
 window.__GRANT_RADAR_DATA__ = {
   "schema_version": 1,
   "service": "지원금·마감 레이더 2027",
-  "generated_at": "2027-01-02T07:34:11+09:00",
+  "generated_at": "2027-01-02T09:34:45+09:00",
+  "updated_at": "2027-01-02T09:34:45+09:00",
   "generated_date_kst": "2027-01-02",
   "total": 70,
   "counts_by_source": {
-    "mss": 10,
+    "bizinfo": 30,
     "kstartup": 30,
-    "bizinfo": 30
+    "mss": 10
   },
   "counts_by_status": {
     "open": 45,
@@ -54,29 +55,6 @@ window.__GRANT_RADAR_DATA__ = {
   ],
   "note": "각 기관 공개 페이지에서 자동 수집한 실제 공고 스냅샷입니다. 최종 신청 조건·마감은 원문 공고를 확인하세요.",
   "items": [
-    {
-      "id": "mss:1073854",
-      "source": "mss",
-      "source_name": "중소벤처기업부",
-      "title": "｢2027년 소상공인 고용보험료 지원사업｣ 공고",
-      "category": "사업공고",
-      "region": "",
-      "ministry": "중소벤처기업부",
-      "agency": "소상공인경영안정지원과",
-      "doc_no": "제2026–710호",
-      "start_date": null,
-      "deadline": "2027-01-01",
-      "period_text": "2027-01-01 ~",
-      "registered_date": "2026-12-30",
-      "status": "closed",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073854&parentSeq=1073854",
-      "summary": "중소벤처기업부 공고 제2026-710호 2027년 소상공인 고용보험료 지원사업 공고 자영업자 고용보험에 가입한 소상공인에게 보험료를 지원하여 비용 부담을 완화하기 위한 ｢2027년 소상공인 고용보험료 지원사업｣을 공고합니다. (공고 내용은 첨부파일 참조) 2026년 12월 30일 중소벤처기업부 장관",
-      "apply_method": "",
-      "contact": "",
-      "tags": [],
-      "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
-    },
     {
       "id": "kstartup:180012",
       "source": "kstartup",
@@ -296,7 +274,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중소기업"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128630",
@@ -333,7 +311,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#충청북도기업진흥원"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:179992",
@@ -423,7 +401,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#바이어발굴"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:180028",
@@ -486,7 +464,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중견기업"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:180018",
@@ -666,7 +644,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128617",
@@ -703,7 +681,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#중소벤처기업부"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128622",
@@ -740,7 +718,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#헬스케어"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128642",
@@ -777,7 +755,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#인증"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073910",
@@ -800,7 +778,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:180034",
@@ -863,7 +841,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#수출"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:180048",
@@ -912,7 +890,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128636",
@@ -949,7 +927,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#보건복지부"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:180004",
@@ -1012,7 +990,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#녹색산업"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128637",
@@ -1049,7 +1027,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경북"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128639",
@@ -1086,7 +1064,7 @@ window.__GRANT_RADAR_DATA__ = {
         "#경북"
       ],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128623",
@@ -1108,7 +1086,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128621",
@@ -1130,7 +1108,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128619",
@@ -1152,7 +1130,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128618",
@@ -1174,7 +1152,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128614",
@@ -1196,7 +1174,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128643",
@@ -1218,7 +1196,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073921",
@@ -1241,7 +1219,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:179656",
@@ -1316,7 +1294,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:180009",
@@ -1364,7 +1342,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128624",
@@ -1386,7 +1364,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128628",
@@ -1408,7 +1386,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128635",
@@ -1430,7 +1408,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128638",
@@ -1452,7 +1430,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128631",
@@ -1474,7 +1452,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128634",
@@ -1496,7 +1474,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128632",
@@ -1518,7 +1496,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128620",
@@ -1540,7 +1518,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128629",
@@ -1562,7 +1540,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073821",
@@ -1585,7 +1563,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "bizinfo:PBLN_000000000128625",
@@ -1607,7 +1585,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": false,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073882",
@@ -1630,7 +1608,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073770",
@@ -1653,7 +1631,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073766",
@@ -1676,7 +1654,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "mss:1073765",
@@ -1699,7 +1677,7 @@ window.__GRANT_RADAR_DATA__ = {
       "contact": "",
       "tags": [],
       "enriched": true,
-      "collected_at": "2027-01-01T09:36:38+09:00"
+      "collected_at": "2027-01-02T09:34:45+09:00"
     },
     {
       "id": "kstartup:179976",
@@ -1910,7 +1888,29 @@ window.__GRANT_RADAR_DATA__ = {
       ],
       "enriched": false,
       "collected_at": "2026-12-31T09:34:11+09:00"
+    },
+    {
+      "id": "mss:1073854",
+      "source": "mss",
+      "source_name": "중소벤처기업부",
+      "title": "｢2027년 소상공인 고용보험료 지원사업｣ 공고",
+      "category": "사업공고",
+      "region": "",
+      "ministry": "중소벤처기업부",
+      "agency": "소상공인경영안정지원과",
+      "doc_no": "제2026–710호",
+      "start_date": null,
+      "deadline": "2027-01-01",
+      "period_text": "2027-01-01 ~",
+      "registered_date": "2026-12-30",
+      "status": "closed",
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073854&parentSeq=1073854",
+      "summary": "중소벤처기업부 공고 제2026-710호 2027년 소상공인 고용보험료 지원사업 공고 자영업자 고용보험에 가입한 소상공인에게 보험료를 지원하여 비용 부담을 완화하기 위한 ｢2027년 소상공인 고용보험료 지원사업｣을 공고합니다. (공고 내용은 첨부파일 참조) 2026년 12월 30일 중소벤처기업부 장관",
+      "apply_method": "",
+      "contact": "",
+      "tags": [],
+      "enriched": true,
+      "collected_at": "2027-01-02T09:34:45+09:00"
     }
-  ],
-  "updated_at": "2027-01-02T07:34:11+09:00"
+  ]
 };
